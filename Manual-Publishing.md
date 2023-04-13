@@ -22,9 +22,9 @@ mkdir -p content/japi/pekko/current/
 ```
 * Remain in `incubator-pekko-site` and run
 ```
-cp -r <path>/incubator-pekko/docs/target/paradox/site/main/ content/docs/pekko/current/
-cp -r <path>/incubator-pekko/target/scala-2.13/unidoc/ content/api/pekko/current/
-cp -r <path>/incubator-pekko/target/javaunidoc/ content/japi/pekko/current/
+cp -r <path>/incubator-pekko/docs/target/paradox/site/main/* content/docs/pekko/current/
+cp -r <path>/incubator-pekko/target/scala-2.13/unidoc/* content/api/pekko/current/
+cp -r <path>/incubator-pekko/target/javaunidoc/* content/japi/pekko/current/
 ```
 
 ## incubator-pekko-http
@@ -42,9 +42,9 @@ mkdir -p content/japi/pekko-http/current/
 ```
 * Remain in `incubator-pekko-site` and run
 ```
-cp -r <path>/incubator-pekko-http/docs/target/paradox/site/main/ content/docs/pekko-http/current/
-cp -r <path>/incubator-pekko-http/target/scala-2.13/unidoc/ content/api/pekko-http/current/
-cp -r <path>/incubator-pekko-http/target/javaunidoc/ content/japi/pekko-http/current/
+cp -r <path>/incubator-pekko-http/docs/target/paradox/site/main/* content/docs/pekko-http/current/
+cp -r <path>/incubator-pekko-http/target/scala-2.13/unidoc/* content/api/pekko-http/current/
+cp -r <path>/incubator-pekko-http/target/javaunidoc/* content/japi/pekko-http/current/
 ```
 
 ## incubator-pekko-management
@@ -61,8 +61,8 @@ mkdir -p content/api/pekko-management/current/
 ```
 * Remain in `incubator-pekko-site` and run
 ```
-cp -r <path>/incubator-pekko-management/docs/target/paradox/site/main/ content/docs/pekko-management/current/
-cp -r <path>/incubator-pekko-management/target/scala-2.13/unidoc/ content/api/pekko-management/current/
+cp -r <path>/incubator-pekko-management/docs/target/paradox/site/main/* content/docs/pekko-management/current/
+cp -r <path>/incubator-pekko-management/target/scala-2.13/unidoc/* content/api/pekko-management/current/
 ```
 
 ## Publish website 
