@@ -62,7 +62,7 @@ mkdir -p content/api/pekko-management/current/
 * Remain in `incubator-pekko-site` and run
 ```
 cp -r <path>/incubator-pekko-management/docs/target/paradox/site/main/* content/docs/pekko-management/current/
-cp -r <path>/incubator-pekko-management/target/scala-2.13/unidoc/* content/api/pekko-management/current/
+cp -r <path>/incubator-pekko-management/target/scala-2.12/unidoc/* content/api/pekko-management/current/
 ```
 
 ## Publish website 
