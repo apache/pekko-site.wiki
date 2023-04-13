@@ -66,6 +66,41 @@ cp -r $CODE_HOME/incubator-pekko-management/docs/target/paradox/site/main/* cont
 cp -r $CODE_HOME/incubator-pekko-management/target/scala-2.12/unidoc/* content/api/pekko-management/current/
 ```
 
+## incubator-pekko-samples
+* In `incubator-pekko-samples` repo, run
+```
+cd docs-gen
+sbt paradox
+```
+* Go back to your local copy of `incubator-pekko-site` and run
+```
+mkdir -p content/docs/pekko-samples/current/pekko-sample-fsm-java
+mkdir -p content/docs/pekko-samples/current/pekko-sample-fsm-scala
+mkdir -p content/docs/pekko-samples/current/pekko-sample-kafka-to-sharding-scala
+mkdir -p content/docs/pekko-samples/current/pekko-sample-sharding-java
+mkdir -p content/docs/pekko-samples/current/pekko-sample-sharding-scala
+mkdir -p content/docs/pekko-samples/current/pekko-sample-persistence-java
+mkdir -p content/docs/pekko-samples/current/pekko-sample-persistence-scala
+mkdir -p content/docs/pekko-samples/current/pekko-sample-cluster-java
+mkdir -p content/docs/pekko-samples/current/pekko-sample-cluster-scala
+mkdir -p content/docs/pekko-samples/current/pekko-sample-distributed-data-java
+mkdir -p content/docs/pekko-samples/current/pekko-sample-distributed-data-scala
+mkdir -p content/docs/pekko-samples/current/pekko-sample-distributed-workers-scala
+
+cp -r $CODE_HOME/incubator-pekko-samples/docs-gen/pekko-sample-fsm-java/target/paradox/site/main/* content/docs/pekko-samples/current/pekko-sample-fsm-java/
+cp -r $CODE_HOME/incubator-pekko-samples/docs-gen/pekko-sample-fsm-scala/target/paradox/site/main/* content/docs/pekko-samples/current/pekko-sample-fsm-scala/
+cp -r $CODE_HOME/incubator-pekko-samples/docs-gen/pekko-sample-kafka-to-sharding-scala/target/paradox/site/main/* content/docs/pekko-samples/current/pekko-sample-kafka-to-sharding-scala/
+cp -r $CODE_HOME/incubator-pekko-samples/docs-gen/pekko-sample-sharding-java/target/paradox/site/main/* content/docs/pekko-samples/current/pekko-sample-sharding-java/
+cp -r $CODE_HOME/incubator-pekko-samples/docs-gen/pekko-sample-sharding-scala/target/paradox/site/main/* content/docs/pekko-samples/current/pekko-sample-sharding-scala/
+cp -r $CODE_HOME/incubator-pekko-samples/docs-gen/pekko-sample-persistence-java/target/paradox/site/main/* content/docs/pekko-samples/current/pekko-sample-persistence-java/
+cp -r $CODE_HOME/incubator-pekko-samples/docs-gen/pekko-sample-persistence-scala/target/paradox/site/main/* content/docs/pekko-samples/current/pekko-sample-persistence-scala/
+cp -r $CODE_HOME/incubator-pekko-samples/docs-gen/pekko-sample-cluster-java/target/paradox/site/main/* content/docs/pekko-samples/current/pekko-sample-cluster-java/
+cp -r $CODE_HOME/incubator-pekko-samples/docs-gen/pekko-sample-cluster-scala/target/paradox/site/main/* content/docs/pekko-samples/current/pekko-sample-cluster-scala/
+cp -r $CODE_HOME/incubator-pekko-samples/docs-gen/pekko-sample-distributed-data-java/target/paradox/site/main/* content/docs/pekko-samples/current/pekko-sample-distributed-data-java/
+cp -r $CODE_HOME/incubator-pekko-samples/docs-gen/pekko-sample-distributed-data-scala/target/paradox/site/main/* content/docs/pekko-samples/current/pekko-sample-distributed-data-scala/
+cp -r $CODE_HOME/incubator-pekko-samples/docs-gen/pekko-sample-distributed-workers-scala/target/paradox/site/main/* content/docs/pekko-samples/current/pekko-sample-distributed-workers-scala/
+```
+
 ## Publish website 
 * Perform `git add` on the affected files and `git commit`.
 * Perform `git push`.
