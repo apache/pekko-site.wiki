@@ -1,4 +1,4 @@
-## Manual Publishing
+# Manual Publishing
 
 This repo is currently used to manually publish parts of the https://pekko.apache.org web site.
 The aim is to automate the process. This is a temporaray workaround and these instructions are aimed as an aide-mémoire for
