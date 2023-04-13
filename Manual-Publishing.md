@@ -47,6 +47,24 @@ cp -r <path>/incubator-pekko-http/target/scala-2.13/unidoc/ content/api/pekko-ht
 cp -r <path>/incubator-pekko-http/target/javaunidoc/ content/japi/pekko-http/current/
 ```
 
+## incubator-pekko-management
+* In `incubator-pekko-management` repo, run
+```
+sbt unidoc docs/paradox
+# next line fails - so this repo may not support Java API doc (needs investigation
+sbt -Dpekko.genjavadoc.enabled=true Javaunidoc/doc 
+```
+* Go back to your local copy of `incubator-pekko-site` and run
+```
+mkdir -p content/docs/pekko-management/current/
+mkdir -p content/api/pekko-management/current/
+```
+* Remain in `incubator-pekko-site` and run
+```
+cp -r <path>/incubator-pekko-management/docs/target/paradox/site/main/ content/docs/pekko-management/current/
+cp -r <path>/incubator-pekko-management/target/scala-2.13/unidoc/ content/api/pekko-management/current/
+```
+
 ## Publish website 
 * Perform `git add` on the affected files and `git commit`.
 * Perform `git push`.
