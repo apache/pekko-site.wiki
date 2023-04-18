@@ -47,13 +47,26 @@ cp -r $CODE_HOME/incubator-pekko-http/docs/target/paradox/site/main/* content/do
 cp -r $CODE_HOME/incubator-pekko-http/target/scala-2.13/unidoc/* content/api/pekko-http/current/
 cp -r $CODE_HOME/incubator-pekko-http/target/javaunidoc/* content/japi/pekko-http/current/
 ```
+## incubator-pekko-grpc
+* In `incubator-pekko-grpc` repo, run
+```
+sbt unidoc docs/paradox
+```
+* Go back to your local copy of `incubator-pekko-site` and run
+```
+mkdir -p content/docs/pekko-grpc/current/
+mkdir -p content/api/pekko-grpc/current/
+```
+* Remain in `incubator-pekko-site` and run
+```
+cp -r $CODE_HOME/incubator-pekko-grpc/docs/target/paradox/site/main/* content/docs/pekko-grpc/current/
+cp -r $CODE_HOME/incubator-pekko-grpc/target/scala-2.12/unidoc/* content/api/pekko-grpc/current/
+```
 
 ## incubator-pekko-management
 * In `incubator-pekko-management` repo, run
 ```
 sbt unidoc docs/paradox
-# next line fails - so this repo may not support Java API doc (needs investigation
-sbt -Dpekko.genjavadoc.enabled=true Javaunidoc/doc 
 ```
 * Go back to your local copy of `incubator-pekko-site` and run
 ```
