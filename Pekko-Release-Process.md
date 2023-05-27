@@ -15,7 +15,7 @@ Only after passing the 2 votes can the release be finalised. This involves movin
 - Install Java JDKs 8 and 11 (both needed). Use JDK 11 as the default when building.
     - If the build fails because Java 8 can't be found, set JAVA_8_HOME environment variable
 - Install [sbt](https://www.scala-sbt.org/)
-- Install [GraphViz](https://graphviz.gitlab.io/download/) 
+- Install [GraphViz](https://graphviz.gitlab.io/download/) - version 2.26 or newer required
 
 ## GPG
 
@@ -25,7 +25,15 @@ Only after passing the 2 votes can the release be finalised. This involves movin
 
 ## sbt setup
 
-- add your Apache credentials to `$HOME/.sbt/1.0/sonatype.sbt` (more details to follow)
+- add your Apache credentials to `$HOME/.sbt/1.0/sonatype.sbt`
+
+Something like:
+```
+credentials += Credentials("Apache Nexus Repository Manager",
+        "repository.apache.org",
+        "apache-username",
+        "apache-password")
+```
 
 # Build the Source Release (Candidate)
 
