@@ -1,124 +1,36 @@
-This repo is currently used to manually publish parts of the https://pekko.apache.org web site.
-The aim is to automate the process. This is a temporaray workaround and these instructions are aimed as an aide-mémoire for
-people who are experienced with this temporary process.
+The https://pekko.apache.org web site is mainly based on `.htaccess` redirects to https://nightlies.apache.org/pekko/docs/.
+The files on the nightlies site are rsynced using nightly publish jobs in the various Pekko GitHub repos (GitHub Actions).
+
+This `incubator-pekko-site` repo has content to act as the home page for these application docs.
 
 Publishing the Apache Pekko web site requires:
 
 * Clone https://github.com/apache/incubator-pekko-site into a local directory.
-* Check out the asf-staging branch.
-* set an environment variable `$CODE_HOME` mapping to the parent directory of your incubator-pekko checkouts 
+* Check out the main branch.
 
-## incubator-pekko
-* In `incubator-pekko` repo, run
+## incubator-pekko-site
+Open command window and change to `incubator-pekko-site` directory.
+
+If you have made big changes and want to clean out the old copy of the published files.
 ```
-sbt unidoc docs/paradox
-# next line requires Java 11 or above
-sbt -Dpekko.genjavadoc.enabled=true Javaunidoc/doc
-```
-* Go back to your local copy of `incubator-pekko-site` and run
-```
-mkdir -p content/docs/pekko/current/
-mkdir -p content/api/pekko/current/
-mkdir -p content/japi/pekko/current/
-```
-* Remain in `incubator-pekko-site` and run
-```
-cp -r $CODE_HOME/incubator-pekko/docs/target/paradox/site/main/* content/docs/pekko/current/
-cp -r $CODE_HOME/incubator-pekko/target/scala-2.13/unidoc/* content/api/pekko/current/
-cp -r $CODE_HOME/incubator-pekko/target/javaunidoc/* content/japi/pekko/current/
+rm -rf content
+mkdir content
 ```
 
-## incubator-pekko-http
-* In `incubator-pekko-http` repo, run
+To publish latest docs:
 ```
-sbt unidoc docs/paradox
-# next line requires Java 11 or above
-sbt -Dpekko.genjavadoc.enabled=true Javaunidoc/doc 
-```
-* Go back to your local copy of `incubator-pekko-site` and run
-```
-mkdir -p content/docs/pekko-http/current/
-mkdir -p content/api/pekko-http/current/
-mkdir -p content/japi/pekko-http/current/
-```
-* Remain in `incubator-pekko-site` and run
-```
-cp -r $CODE_HOME/incubator-pekko-http/docs/target/paradox/site/main/* content/docs/pekko-http/current/
-cp -r $CODE_HOME/incubator-pekko-http/target/scala-2.13/unidoc/* content/api/pekko-http/current/
-cp -r $CODE_HOME/incubator-pekko-http/target/javaunidoc/* content/japi/pekko-http/current/
-```
-## incubator-pekko-grpc
-* In `incubator-pekko-grpc` repo, run
-```
-sbt unidoc docs/paradox
-```
-* Go back to your local copy of `incubator-pekko-site` and run
-```
-mkdir -p content/docs/pekko-grpc/current/
-mkdir -p content/api/pekko-grpc/current/
-```
-* Remain in `incubator-pekko-site` and run
-```
-cp -r $CODE_HOME/incubator-pekko-grpc/docs/target/paradox/site/main/* content/docs/pekko-grpc/current/
-cp -r $CODE_HOME/incubator-pekko-grpc/target/scala-2.12/unidoc/* content/api/pekko-grpc/current/
-```
-
-## incubator-pekko-management
-* In `incubator-pekko-management` repo, run
-```
-sbt unidoc docs/paradox
-```
-* Go back to your local copy of `incubator-pekko-site` and run
-```
-mkdir -p content/docs/pekko-management/current/
-mkdir -p content/api/pekko-management/current/
-```
-* Remain in `incubator-pekko-site` and run
-```
-cp -r $CODE_HOME/incubator-pekko-management/docs/target/paradox/site/main/* content/docs/pekko-management/current/
-cp -r $CODE_HOME/incubator-pekko-management/target/scala-2.12/unidoc/* content/api/pekko-management/current/
-```
-
-## incubator-pekko-samples
-* In `incubator-pekko-samples` repo, run
-```
-cd docs-gen
 sbt paradox
-```
-* Go back to your local copy of `incubator-pekko-site` and run
-```
-mkdir -p content/docs/pekko-samples/current/pekko-sample-fsm-java
-mkdir -p content/docs/pekko-samples/current/pekko-sample-fsm-scala
-mkdir -p content/docs/pekko-samples/current/pekko-sample-kafka-to-sharding-scala
-mkdir -p content/docs/pekko-samples/current/pekko-sample-sharding-java
-mkdir -p content/docs/pekko-samples/current/pekko-sample-sharding-scala
-mkdir -p content/docs/pekko-samples/current/pekko-sample-persistence-java
-mkdir -p content/docs/pekko-samples/current/pekko-sample-persistence-scala
-mkdir -p content/docs/pekko-samples/current/pekko-sample-cluster-java
-mkdir -p content/docs/pekko-samples/current/pekko-sample-cluster-scala
-mkdir -p content/docs/pekko-samples/current/pekko-sample-distributed-data-java
-mkdir -p content/docs/pekko-samples/current/pekko-sample-distributed-data-scala
-mkdir -p content/docs/pekko-samples/current/pekko-sample-distributed-workers-scala
-
-cp -r $CODE_HOME/incubator-pekko-samples/docs-gen/pekko-sample-fsm-java/target/paradox/site/main/* content/docs/pekko-samples/current/pekko-sample-fsm-java/
-cp -r $CODE_HOME/incubator-pekko-samples/docs-gen/pekko-sample-fsm-scala/target/paradox/site/main/* content/docs/pekko-samples/current/pekko-sample-fsm-scala/
-cp -r $CODE_HOME/incubator-pekko-samples/docs-gen/pekko-sample-kafka-to-sharding-scala/target/paradox/site/main/* content/docs/pekko-samples/current/pekko-sample-kafka-to-sharding-scala/
-cp -r $CODE_HOME/incubator-pekko-samples/docs-gen/pekko-sample-sharding-java/target/paradox/site/main/* content/docs/pekko-samples/current/pekko-sample-sharding-java/
-cp -r $CODE_HOME/incubator-pekko-samples/docs-gen/pekko-sample-sharding-scala/target/paradox/site/main/* content/docs/pekko-samples/current/pekko-sample-sharding-scala/
-cp -r $CODE_HOME/incubator-pekko-samples/docs-gen/pekko-sample-persistence-java/target/paradox/site/main/* content/docs/pekko-samples/current/pekko-sample-persistence-java/
-cp -r $CODE_HOME/incubator-pekko-samples/docs-gen/pekko-sample-persistence-scala/target/paradox/site/main/* content/docs/pekko-samples/current/pekko-sample-persistence-scala/
-cp -r $CODE_HOME/incubator-pekko-samples/docs-gen/pekko-sample-cluster-java/target/paradox/site/main/* content/docs/pekko-samples/current/pekko-sample-cluster-java/
-cp -r $CODE_HOME/incubator-pekko-samples/docs-gen/pekko-sample-cluster-scala/target/paradox/site/main/* content/docs/pekko-samples/current/pekko-sample-cluster-scala/
-cp -r $CODE_HOME/incubator-pekko-samples/docs-gen/pekko-sample-distributed-data-java/target/paradox/site/main/* content/docs/pekko-samples/current/pekko-sample-distributed-data-java/
-cp -r $CODE_HOME/incubator-pekko-samples/docs-gen/pekko-sample-distributed-data-scala/target/paradox/site/main/* content/docs/pekko-samples/current/pekko-sample-distributed-data-scala/
-cp -r $CODE_HOME/incubator-pekko-samples/docs-gen/pekko-sample-distributed-workers-scala/target/paradox/site/main/* content/docs/pekko-samples/current/pekko-sample-distributed-workers-scala/
+cp -r target/paradox/site/main/* content/
+cp src/main/paradox/.htaccess content/
 ```
 
 ## Publish website 
 * Perform `git add` on the affected files and `git commit`.
 * Perform `git push`.
+* We usually start by publishing to https://pekko.staged.apache.org.
+* Perform `git rebase main` followed by `git push`.
 * After a few minutes review https://pekko.staged.apache.org and make sure the appropriate changes are present.
-* Once the site has been approved checkout the asf-site branch.
+* Once the site has been approved checkout the `asf-site` branch.
 * Perform `git rebase asf-staging` followed by `git push`.
 * After a few minutes verify that https://pekko.apache.org has the correct changes.
 
