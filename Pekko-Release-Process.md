@@ -11,7 +11,7 @@ Only after passing the 2 votes can the release be finalised. This involves movin
 # Build the Source Release (Candidate)
 
 - Grab build steps from https://github.com/pjfanning/incubator-pekko
-- git tag - eg `v1.0.0-RC1`
+- git tag - eg `v1.0.0-rc1`
 - `sbt sourceDistGenerate`
 - document the location where the artifacts are built to
 - specify gpg commands need to sign them
@@ -47,7 +47,7 @@ Only after passing the 2 votes can the release be finalised. This involves movin
 # Complete the Release
 - add git tag, 'v1.0.0'
 - move the files from https://dist.apache.org/repos/dist/dev/incubator/pekko to https://dist.apache.org/repos/dist/release/incubator/pekko
-- if we have 'RC' in the file names, remove the RC bit - also do this within the SHA digest files
+- if we have 'rc' in the file names, remove the RC bit - also do this within the SHA digest files
 - once this is committed to svn, you should receive an automated email (details to follow)
 - use https://repository.apache.org/ UI to release the staged jars
 - update the download page in https://github.com/pjfanning/incubator-pekko-site and deploy the updated pages
