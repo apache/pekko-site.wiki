@@ -29,7 +29,7 @@ Only after passing the 2 votes can the release be finalised. This involves movin
 
 # Build the Source Release (Candidate)
 
-- Grab build steps from https://github.com/pjfanning/incubator-pekko
+- use `git status` to ensure you are using the 'main' branch and have no uncommitted file changes
 - git tag - eg `v1.0.0-rc1`
 - `sbt "set ThisBuild / version := \"1.0.0\"; sourceDistGenerate"`
 - The generated files will appear in `target/dist` directory
@@ -47,7 +47,8 @@ Only after passing the 2 votes can the release be finalised. This involves movin
 
 # Deploy the jars to Apache Maven Repository (staging)
 - we are not yet releasing, we are just staging the jars for later release
-- `sbt "set ThisBuild / version := \"1.0.0\"; +publishSigned"`
+- use `git status` to ensure you are using the 'main' branch and have no uncommitted file changes
+- `sbt "set ThisBuild / version := \"1.0.0\"; +publishSigned"` -- may need more command here
 
 # Organise Pekko review and vote
 - basically an email to Pekko dev list
