@@ -56,7 +56,15 @@ credentials += Credentials("Apache Nexus Repository Manager",
 # Deploy the jars to Apache Maven Repository (staging)
 - we are not yet releasing, we are just staging the jars for later release
 - use `git status` to ensure you are using the 'main' branch and have no uncommitted file changes
-- `sbt "set ThisBuild / version := \"1.0.0\"; +publishSigned"` -- may need more command here
+- `sbt "set ThisBuild / version := \"1.0.0\"; +publishSigned"`
+- before proceeding to the Sonatype upload, please check the output from the `publishSigned` run
+    - there might be plenty of warnings about scaladoc but check to see if there were issues with graphviz calls
+    - if you have graphviz errors, you should check that you have an up to date version installed
+    - if you continue to have graphviz issues, please contact the Pekko dev list before proceeding
+- be very careful with the [sbt-sonatype](https://github.com/xerial/sbt-sonatype) calls
+    - we cannot do a full release until the votes pass
+    - `sonatypeRelease` and `sonatypeBundleRelease` are the commands that MUST NOT be used
+- `sbt sonatypePrepare; sonatypeBundleUpload; sonatypeClose`
 
 # Organise Pekko review and vote
 - basically an email to Pekko dev list
