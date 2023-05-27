@@ -19,6 +19,7 @@ Only after passing the 2 votes can the release be finalised. This involves movin
 
 ## GPG
 
+- Use a gpg key that has your 'apache.org' email address associated with it.
 - There is a good write up about how GPG is set up for doing releases at https://github.com/sbt/sbt-ci-release#gpg
 - Export your public key and add it to https://github.com/apache/incubator-pekko/blob/main/KEYS
 
@@ -30,15 +31,23 @@ Only after passing the 2 votes can the release be finalised. This involves movin
 
 - Grab build steps from https://github.com/pjfanning/incubator-pekko
 - git tag - eg `v1.0.0-rc1`
-- `sbt sourceDistGenerate`
-- document the location where the artifacts are built to
-- specify gpg commands need to sign them
-- ensure your key is added to https://github.com/apache/incubator-pekko/blob/main/KEYS
-- add the files to svn - https://dist.apache.org/repos/dist/dev/incubator/pekko
+- `sbt "set ThisBuild / version := \"1.0.0\"; sourceDistGenerate"`
+- The generated files will appear in `target/dist` directory
+- Use `gpg -ab` to generate `.asc` signatures. You may need to use the `--default-key <SECRET_KEY_ID>` option.
+- add the files to svn - https://dist.apache.org/repos/dist/dev/incubator/pekko - contents should look something like:
+    - we should have a basic readme file (probably with very similar contents to the email used to initiate the vote on the release
+    - incubating-pekko-src-1.0.0-20230527.zip
+    - incubating-pekko-src-1.0.0-20230527.zip.asc
+    - incubating-pekko-src-1.0.0-20230527.zip.sha256
+    - incubating-pekko-src-1.0.0-20230527.zip.sha512
+    - incubating-pekko-src-1.0.0-20230527.tgz
+    - incubating-pekko-src-1.0.0-20230527.tgz.asc
+    - incubating-pekko-src-1.0.0-20230527.tgz.sha256
+    - incubating-pekko-src-1.0.0-20230527.tgz.sha512
 
 # Deploy the jars to Apache Maven Repository (staging)
 - we are not yet releasing, we are just staging the jars for later release
-- sbt commands here
+- `sbt "set ThisBuild / version := \"1.0.0\"; +publishSigned"`
 
 # Organise Pekko review and vote
 - basically an email to Pekko dev list
@@ -65,7 +74,6 @@ Only after passing the 2 votes can the release be finalised. This involves movin
 # Complete the Release
 - add git tag, 'v1.0.0'
 - move the files from https://dist.apache.org/repos/dist/dev/incubator/pekko to https://dist.apache.org/repos/dist/release/incubator/pekko
-- if we have 'rc' in the file names, remove the RC bit - also do this within the SHA digest files
 - once this is committed to svn, you should receive an automated email from `no-reply@reporter.apache.org` with a link to `https://reporter.apache.org/addrelease.html?pekko` or something like that
     - follow that link and record the release and the date - prefix the release, eg 'Pekko 1.0.0'
     - we will have a 'Pekko HTTP 1.0.0' in due course so we need to differentiate them
