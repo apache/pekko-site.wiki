@@ -52,7 +52,7 @@ Only after passing the 2 votes can the release be finalised. This involves movin
     - follow that link and record the release and the date - prefix the release, eg 'Pekko 1.0.0'
     - we will have a 'Pekko HTTP 1.0.0' in due course so we need to differentiate them
 - use https://repository.apache.org/ UI to release the staged jars
-- update the download page in https://github.com/pjfanning/incubator-pekko-site and deploy the updated pages
+- update the download page in https://github.com/pjfanning/incubator-pekko-site and [publish](https://github.com/apache/incubator-pekko-site/wiki/Manual-Publishing) the updated pages
 - send emails to Pekko users and dev lists - use a subject like `[ANNOUNCE] Apache Pekko 1.0.0 released`
 - also to [Incubator General list](https://lists.apache.org/list.html?general@incubator.apache.org)
 - also to [Apache Announce list](https://lists.apache.org/list.html?announce@apache.org)
