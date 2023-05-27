@@ -8,6 +8,24 @@ Only after passing the 2 votes can the release be finalised. This involves movin
 
 - Pekko dev mailing list
 
+# Build Prerequisites
+
+- There might be a Docker image created but please don't remove the instructions not related to Docker
+    - it is useful for people to understand how to do the build even if it is partially encapsulated in a Docker image
+- Install Java JDKs 8 and 11 (both needed). Use JDK 11 as the default when building.
+    - If the build fails because Java 8 can't be found, set JAVA_8_HOME environment variable
+- Install [sbt](https://www.scala-sbt.org/)
+- Install [GraphViz](https://graphviz.gitlab.io/download/) 
+
+## GPG
+
+- There is a good write up about how GPG is set up for doing releases at https://github.com/sbt/sbt-ci-release#gpg
+- Export your public key and add it to https://github.com/apache/incubator-pekko/blob/main/KEYS
+
+## sbt setup
+
+- add your Apache credentials to `$HOME/.sbt/1.0/sonatype.sbt` (more details to follow)
+
 # Build the Source Release (Candidate)
 
 - Grab build steps from https://github.com/pjfanning/incubator-pekko
