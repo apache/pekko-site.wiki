@@ -48,10 +48,13 @@ Only after passing the 2 votes can the release be finalised. This involves movin
 - add git tag, 'v1.0.0'
 - move the files from https://dist.apache.org/repos/dist/dev/incubator/pekko to https://dist.apache.org/repos/dist/release/incubator/pekko
 - if we have 'rc' in the file names, remove the RC bit - also do this within the SHA digest files
-- once this is committed to svn, you should receive an automated email (details to follow)
+- once this is committed to svn, you should receive an automated email from `no-reply@reporter.apache.org` with a link to `https://reporter.apache.org/addrelease.html?pekko` or something like that
+    - follow that link and record the release and the date - prefix the release, eg 'Pekko 1.0.0'
+    - we will have a 'Pekko HTTP 1.0.0' in due course so we need to differentiate them
 - use https://repository.apache.org/ UI to release the staged jars
 - update the download page in https://github.com/pjfanning/incubator-pekko-site and deploy the updated pages
-- send emails to Pekko users and dev lists
-- also to Incubator general list
-- also to Apache Announce list - this list is curated and don't be surprised if they bounce it back to you requesting fixes
+- send emails to Pekko users and dev lists - use a subject like `[ANNOUNCE] Apache Pekko 1.0.0 released`
+- also to [Incubator General list](https://lists.apache.org/list.html?general@incubator.apache.org)
+- also to [Apache Announce list](https://lists.apache.org/list.html?announce@apache.org)
+    - this list is curated and don't be surprised if they bounce it back to you requesting fixes
 
