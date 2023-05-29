@@ -43,7 +43,7 @@ credentials += Credentials("Apache Nexus Repository Manager",
 - The generated files will appear in `target/dist` directory
 - Use `gpg -ab` to generate `.asc` signatures. You may need to use the `--default-key <SECRET_KEY_ID>` option.
 - add the files to svn - https://dist.apache.org/repos/dist/dev/incubator/pekko - contents should look something like:
-    - we should have a basic readme file (probably with very similar contents to the email used to initiate the vote on the release
+    - we should have a basic readme file (probably with very similar contents to the email used to initiate the vote on the release, see below)
     - incubating-pekko-src-1.0.0-20230527.zip
     - incubating-pekko-src-1.0.0-20230527.zip.asc
     - incubating-pekko-src-1.0.0-20230527.zip.sha256
@@ -71,6 +71,8 @@ credentials += Credentials("Apache Nexus Repository Manager",
 - should formalise the content of the email
 - includes git tag and git commit id
 - links to the source dist
+- include the release notes (draft at https://cwiki.apache.org/confluence/display/PEKKO/Pekko+Core+Release+Notes)
+    - include the contents as opposed to linking to the URL
 - general instructions on what to verify in the source dist
 - details about the Maven staged jars and how to construct a resolver for sbt (maybe also mvn)
 - basic details about the voting process and the date/time of when the vote ends
@@ -96,6 +98,12 @@ credentials += Credentials("Apache Nexus Repository Manager",
     - we will have a 'Pekko HTTP 1.0.0' in due course so we need to differentiate them
 - use https://repository.apache.org/ UI to release the staged jars
 - update the download page in https://github.com/pjfanning/incubator-pekko-site and [publish](https://github.com/apache/incubator-pekko-site/wiki/Manual-Publishing) the updated pages
+    - we need to match the contents of other Apache project download pages
+    - https://poi.apache.org/download.html (one example)
+    - note the links to the release files are of this format: https://www.apache.org/dyn/closer.lua/poi/release/src/poi-src-5.2.3-20220909.zip
+    - the page this returns shows links to https://dlcdn.apache.org/poi/release/src/poi-src-5.2.3-20220909.zip
+    - we will need to play around with variants of these URLs to see what way our release files are exposed
+    - the files that we add to https://dist.apache.org/repos/dist/release/incubator/pekko will automatically be copied to https://dlcdn.apache.org
 - send emails to Pekko users and dev lists - use a subject like `[ANNOUNCE] Apache Pekko 1.0.0 released`
 - also to [Incubator General list](https://lists.apache.org/list.html?general@incubator.apache.org)
 - also to [Apache Announce list](https://lists.apache.org/list.html?announce@apache.org)
