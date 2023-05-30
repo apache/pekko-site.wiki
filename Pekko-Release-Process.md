@@ -6,6 +6,7 @@ Only after passing the 2 votes can the release be finalised. This involves movin
 
 ## Relevant Reading
 - https://www.apache.org/legal/release-policy.html
+- https://incubator.apache.org/guides/releasemanagement.html
 
 # Agree to start the Release Process
 
@@ -45,8 +46,9 @@ credentials += Credentials("Apache Nexus Repository Manager",
 - `sbt "set ThisBuild / version := \"1.0.0\"; sourceDistGenerate"`
 - The generated files will appear in `target/dist` directory
 - Use `gpg -ab` to generate `.asc` signatures. You may need to use the `--default-key <SECRET_KEY_ID>` option.
-- add the files to svn - https://dist.apache.org/repos/dist/dev/incubator/pekko - contents should look something like:
+- add the files to svn - https://dist.apache.org/repos/dist/dev/incubator/pekko (create a dir named after the RC version, eg `1.0.0-rc1`).
     - we should have a basic readme file (probably with very similar contents to the email used to initiate the vote on the release, see below)
+    - KEYS (copied from https://github.com/apache/incubator-pekko/blob/main/KEYS - make sure release manager's public key is in the file)
     - incubating-pekko-src-1.0.0-20230527.zip
     - incubating-pekko-src-1.0.0-20230527.zip.asc
     - incubating-pekko-src-1.0.0-20230527.zip.sha256
@@ -73,15 +75,15 @@ credentials += Credentials("Apache Nexus Repository Manager",
 - basically an email to Pekko dev list
 - should formalise the content of the email
 - includes git tag and git commit id
-- links to the source dist
+- links to the source dist directory (https://dist.apache.org/repos/dist/dev/incubator/pekko)
 - include the release notes (draft at https://cwiki.apache.org/confluence/display/PEKKO/Pekko+Core+Release+Notes)
     - include the contents as opposed to linking to the URL
-- general instructions on what to verify in the source dist
+- general instructions on what to verify in the source dist (example in https://lists.apache.org/thread/pw3nw95nvdplqt10x75wx15bhs6qbwhr)
 - details about the Maven staged jars and how to construct a resolver for sbt (maybe also mvn)
 - basic details about the voting process and the date/time of when the vote ends
 
 # If Pekko Vote Fails
-- delete the RC files in https://dist.apache.org/repos/dist/dev/incubator/pekko
+- delete the RC files in https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0-rc1
 - use https://repository.apache.org/ UI to remove the staged jars
 - respond to the email thread announcing the result
 
@@ -96,6 +98,7 @@ credentials += Credentials("Apache Nexus Repository Manager",
 # Complete the Release
 - add git tag, 'v1.0.0'
 - move the files from https://dist.apache.org/repos/dist/dev/incubator/pekko to https://dist.apache.org/repos/dist/release/incubator/pekko
+    - ideally use `svn mv`
 - once this is committed to svn, you should receive an automated email from `no-reply@reporter.apache.org` with a link to `https://reporter.apache.org/addrelease.html?pekko` or something like that
     - follow that link and record the release and the date - prefix the release, eg 'Pekko 1.0.0'
     - we will have a 'Pekko HTTP 1.0.0' in due course so we need to differentiate them
