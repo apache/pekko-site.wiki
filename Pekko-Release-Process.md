@@ -4,6 +4,9 @@ The release is managed by a Release Manager (a human) and involves building and 
 
 Only after passing the 2 votes can the release be finalised. This involves moving the release artifacts to official Apache release repo (from the staging repo). We also need to release the Maven artifacts. The Pekko web site must be updated to include links to download the release. Emails are also sent out announcing the release.
 
+## Relevant Reading
+- https://www.apache.org/legal/release-policy.html
+
 # Agree to start the Release Process
 
 - Pekko dev mailing list
@@ -101,6 +104,7 @@ credentials += Credentials("Apache Nexus Repository Manager",
     - we need to match the contents of other Apache project download pages
     - https://poi.apache.org/download.html (one example)
     - note the links to the release files are of this format: https://www.apache.org/dyn/closer.lua/poi/release/src/poi-src-5.2.3-20220909.zip
+        - see https://www.apache.org/legal/release-policy.html#host-GA
     - the page this returns shows links to https://dlcdn.apache.org/poi/release/src/poi-src-5.2.3-20220909.zip
     - we will need to play around with variants of these URLs to see what way our release files are exposed
     - the files that we add to https://dist.apache.org/repos/dist/release/incubator/pekko will automatically be copied to https://dlcdn.apache.org
