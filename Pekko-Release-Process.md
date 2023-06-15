@@ -72,13 +72,66 @@ credentials += Credentials("Apache Nexus Repository Manager",
 - `sbt "sonatypePrepare; sonatypeBundleUpload; sonatypeClose"`
 
 # Organise Pekko review and vote
-- basically an email to Pekko dev list
-- should formalise the content of the email
-- includes git tag and git commit id
-- links to the source dist directory (https://dist.apache.org/repos/dist/dev/incubator/pekko)
+- basically an email to dev@pekko.apache.org list
+- this is based on https://lists.apache.org/thread/v1cw3rtkwbysl2n606n4rqchf7k0x4f4 and https://lists.apache.org/thread/05g171bk4k08krhvrs46v6hym7lrnc4j
+```
+Subject: [VOTE] Release Apache Pekko(incubating) 1.0.0-rc1
+
+Hello Pekko Community,
+
+This is a call for a vote to release Apache Pekko(incubating) version 1.0.0-rc1.
+
+The release candidate:
+
+https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0-rc1/
+
+This release has been signed with a PGP available here:
+
+https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0-rc1/KEYS
+
+Release Notes:
+
+https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0-rc1/RELEASE_NOTES_1.0.0.txt
+
+Git branch for the release:
+
+https://github.com/apache/incubator-pekko/tree/v1.0.0-rc1
+Git commit ID: <insert ID here> 
+
+Please download, verify, and test.
+
+We have also staged jars in the Apache Nexus Repository. These were built with the same code
+as appears in this Source Release Candidate. We would appreciate if users could test with these too.
+If anyone finds any serious problems with these jars, please also notify us on this thread.
+
+<insert repository.apache.org URL and sbt resolver example here>
+
+The VOTE will pass after we have more positive votes than negative votes.
+Anyone voting in favour of the release, could you please provide a list of the checks you have done?
+The vote will be left open until <insert date/time here>.
+
+[ ] +1 approve
+[ ] +0 no opinion
+[ ] -1 disapprove with the reason
+
+To learn more about Apache Pekko, please see https://pekko.apache.org//
+
+Checklist for reference:
+
+[ ] Download links are valid.
+[ ] Checksums and signatures.
+[ ] LICENSE/NOTICE files exist
+[ ] No unexpected binary files
+[ ] All source files have ASF headers
+[ ] Can compile from source
+
+To compile from the source, please refer to:
+https://github.com/apache/incubator-pekko/blob/main/README.md#building-from-source
+
+Thanks.
+```
 - include the release notes (draft at https://cwiki.apache.org/confluence/display/PEKKO/Pekko+Core+Release+Notes)
     - include the contents as opposed to linking to the URL
-- general instructions on what to verify in the source dist (example in https://lists.apache.org/thread/pw3nw95nvdplqt10x75wx15bhs6qbwhr)
 - details about the Maven staged jars and how to construct a resolver for sbt (maybe also mvn)
 - basic details about the voting process and the date/time of when the vote ends
 
