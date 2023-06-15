@@ -135,6 +135,12 @@ Thanks.
 - details about the Maven staged jars and how to construct a resolver for sbt (maybe also mvn)
 - basic details about the voting process and the date/time of when the vote ends
 
+# Pekko Vote Rules
+- anyone can vote
+- if we have more approvals than disapprovals, the vote passes
+- we need a minimum of 3 approvals (as long we have more approvals than disapprovals, eg 3 +1s and 2 -1s is a vote for release
+- the vote can be cancelled by the Release Manager if there is a serious flaw found in the release candidate
+
 # If Pekko Vote Fails
 - delete the RC files in https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0-rc1
 - use https://repository.apache.org/ UI to remove the staged jars
