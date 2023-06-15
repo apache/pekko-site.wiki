@@ -129,6 +129,9 @@ Checklist for reference:
 To compile from the source, please refer to:
 https://github.com/apache/incubator-pekko/blob/main/README.md#building-from-source
 
+Some notes about verifying downloads can be found at:
+https://pekko.apache.org/download.html#verifying-downloads
+
 Thanks.
 ```
 - include the release notes (draft at https://cwiki.apache.org/confluence/display/PEKKO/Pekko+Core+Release+Notes)
