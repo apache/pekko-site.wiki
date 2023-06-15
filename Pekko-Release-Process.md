@@ -114,7 +114,7 @@ The vote will be left open until <insert date/time here>.
 [ ] +0 no opinion
 [ ] -1 disapprove with the reason
 
-To learn more about Apache Pekko, please see https://pekko.apache.org//
+To learn more about Apache Pekko, please see https://pekko.apache.org/
 
 Checklist for reference:
 
