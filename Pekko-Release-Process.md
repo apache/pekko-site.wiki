@@ -49,6 +49,7 @@ credentials += Credentials("Apache Nexus Repository Manager",
 - add the files to svn - https://dist.apache.org/repos/dist/dev/incubator/pekko (create a dir named after the RC version, eg `1.0.0-rc1`).
     - we should have a basic readme file (probably with very similar contents to the email used to initiate the vote on the release, see below)
     - KEYS (copied from https://github.com/apache/incubator-pekko/blob/main/KEYS - make sure release manager's public key is in the file)
+    - RELEASE_NOTES-1.0.0.txt (draft at https://cwiki.apache.org/confluence/display/PEKKO/Pekko+Core+Release+Notes)
     - incubating-pekko-src-1.0.0-20230527.zip
     - incubating-pekko-src-1.0.0-20230527.zip.asc
     - incubating-pekko-src-1.0.0-20230527.zip.sha256
