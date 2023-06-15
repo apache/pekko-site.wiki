@@ -138,7 +138,7 @@ Thanks.
 # Pekko Vote Rules
 - anyone can vote
 - if we have more approvals than disapprovals, the vote passes
-- we need a minimum of 3 approvals (as long we have more approvals than disapprovals, eg 3 +1s and 2 -1s is a vote for release
+- we need a minimum of 3 approvals (as long we have more approvals than disapprovals), eg 3 +1s and 2 -1s is a vote for release
 - the vote can be cancelled by the Release Manager if there is a serious flaw found in the release candidate
 
 # If Pekko Vote Fails
