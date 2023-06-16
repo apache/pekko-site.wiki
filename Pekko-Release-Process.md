@@ -153,7 +153,7 @@ Thanks.
 # Apache Incubator vote
 - similar to the Pekko dev vote
 - email the incubator general list to discuss the release (include link to the Pekko dev vote thread)
-- after a day or 2, start a vote thread - that email is very similar to the initial email to the pekko dev list
+- after a day or 2, start a vote thread - that email is very similar to the vote email to the Pekko dev list (include link to the Pekko dev vote thread)
 
 # If Incubator Vote Fails
 - basically same steps as if the Pekko vote fails
