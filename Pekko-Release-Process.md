@@ -164,6 +164,7 @@ Thanks.
 - Rebuild the Source Release but with version 'v1.0.0' and add them to https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0 (leave the 1.0.0-rc1 folder there too so that people can compare them)
      - the steps are the same as when we built the RC (see above)
 - Deploy the jars to Apache Maven Repository (staging) building with version 'v1.0.0'
+     - leave the 1.0.0-rc1 files in staging for comparison
      - the steps are the same as when we deployed the RC (see above)
      - again, do not complete the Maven release yet
 - email the Pekko dev thread to say that release artifacts are staged and invite users to double check that they match the RC artifacts
