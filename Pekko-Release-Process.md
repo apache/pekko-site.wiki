@@ -1,4 +1,4 @@
-This is early stages drafting a proposal for releasing Pekko. We will flesh out the process as we go through our first RCs.
+This is a draft process for releasing Apache Pekko. We will flesh out the process as we go through our first RCs.
 
 The release is managed by a Release Manager (a human) and involves building and deploying artifacts (including generating SHA digests and PGP signatures for them). Emails must be sent to Apache mailing lists and a vote arranged. In fact 2 votes, one among the Pekko community and if that passes, we must organise a vote among the Apache Incubator community.
 
