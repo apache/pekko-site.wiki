@@ -91,7 +91,7 @@ The release candidate:
 
 https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0-rc1/
 
-This release has been signed with a PGP available here:
+This release has been signed with a PGP key available here:
 
 https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0-rc1/KEYS
 
@@ -110,7 +110,12 @@ We have also staged jars in the Apache Nexus Repository. These were built with t
 as appears in this Source Release Candidate. We would appreciate if users could test with these too.
 If anyone finds any serious problems with these jars, please also notify us on this thread.
 
-<insert repository.apache.org URL and sbt resolver example here>
+https://repository.apache.org/content/groups/staging/org/apache/pekko/
+
+In sbt, you can add this resolver.
+
+resolvers += "Apache Pekko Staging" at "https://repository.apache.org/content/groups/staging"
+
 
 The VOTE will pass if we have more positive votes than negative votes and there must be a minimum of 3 positive votes.
 Anyone voting in favour of the release, could you please provide a list of the checks you have done?
