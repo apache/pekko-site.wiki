@@ -62,6 +62,7 @@ credentials += Credentials("Apache Nexus Repository Manager",
 # Deploy the jars to Apache Maven Repository (staging)
 - we are not yet releasing, we are just staging the jars for later release
 - use `git status` to ensure you are using the 'main' branch and have no uncommitted file changes
+- Use JDK 11 when running these sbt commands
 - `sbt "set ThisBuild / version := \"1.0.0-rc1\"; +publishSigned"`
 - before proceeding to the Sonatype upload, please check the output from the `publishSigned` run
     - there might be plenty of warnings about scaladoc but check to see if there were issues with graphviz calls
