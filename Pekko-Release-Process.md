@@ -83,6 +83,10 @@ Hello Pekko Community,
 
 This is a call for a vote to release Apache Pekko(incubating) version 1.0.0-rc1.
 
+The discussion thread:
+
+<insert lists.apache.org link here>
+
 The release candidate:
 
 https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0-rc1/
