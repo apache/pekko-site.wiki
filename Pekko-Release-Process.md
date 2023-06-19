@@ -51,17 +51,17 @@ credentials += Credentials("Apache Nexus Repository Manager",
 - The generated files will appear in `target/dist` directory
 - Use `gpg -ab` to generate `.asc` signatures. You may need to use the `--default-key <SECRET_KEY_ID>` option.
 - add the files to svn - https://dist.apache.org/repos/dist/dev/incubator/pekko (create a dir named after the RC version, eg `1.0.0-rc1`).
-    - we should have a basic readme file (probably with very similar contents to the email used to initiate the vote on the release, see below)
+    - we've been asked to leave the KEYS file in the root folder as it applies to all releases
     - KEYS (copied from https://github.com/apache/incubator-pekko/blob/main/KEYS - make sure release manager's public key is in the file)
-    - RELEASE_NOTES-1.0.0.txt (draft at https://cwiki.apache.org/confluence/display/PEKKO/Pekko+Core+Release+Notes)
-    - incubating-pekko-src-1.0.0-rc1-20230527.zip
-    - incubating-pekko-src-1.0.0-rc1-20230527.zip.asc
-    - incubating-pekko-src-1.0.0-rc1-20230527.zip.sha256
-    - incubating-pekko-src-1.0.0-rc1-20230527.zip.sha512
-    - incubating-pekko-src-1.0.0-rc1-20230527.tgz
-    - incubating-pekko-src-1.0.0-rc1-20230527.tgz.asc
-    - incubating-pekko-src-1.0.0-rc1-20230527.tgz.sha256
-    - incubating-pekko-src-1.0.0-rc1-20230527.tgz.sha512
+    - 1.0.0-rc1/RELEASE_NOTES-1.0.0.txt (draft at https://cwiki.apache.org/confluence/display/PEKKO/Pekko+Core+Release+Notes)
+    - 1.0.0-rc1/incubating-pekko-src-1.0.0-rc1-20230527.zip
+    - 1.0.0-rc1/incubating-pekko-src-1.0.0-rc1-20230527.zip.asc
+    - 1.0.0-rc1/incubating-pekko-src-1.0.0-rc1-20230527.zip.sha256
+    - 1.0.0-rc1/incubating-pekko-src-1.0.0-rc1-20230527.zip.sha512
+    - 1.0.0-rc1/incubating-pekko-src-1.0.0-rc1-20230527.tgz
+    - 1.0.0-rc1/incubating-pekko-src-1.0.0-rc1-20230527.tgz.asc
+    - 1.0.0-rc1/incubating-pekko-src-1.0.0-rc1-20230527.tgz.sha256
+    - 1.0.0-rc1/incubating-pekko-src-1.0.0-rc1-20230527.tgz.sha512
 
 # Deploy the jars to Apache Maven Repository (staging)
 - we are not yet releasing, we are just staging the jars for later release
