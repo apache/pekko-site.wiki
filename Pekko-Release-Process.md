@@ -108,7 +108,7 @@ If anyone finds any serious problems with these jars, please also notify us on t
 
 <insert repository.apache.org URL and sbt resolver example here>
 
-The VOTE will pass after we have more positive votes than negative votes.
+The VOTE will pass if we have more positive votes than negative votes and there must be a minimum of 3 positive votes.
 Anyone voting in favour of the release, could you please provide a list of the checks you have done?
 The vote will be left open until <insert date/time here>.
 
