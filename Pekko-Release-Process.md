@@ -8,6 +8,10 @@ Only after passing the 2 votes can the release be finalised. This involves movin
 - https://www.apache.org/legal/release-policy.html
 - https://incubator.apache.org/guides/releasemanagement.html
 
+## Proposed Changes
+- it has been suggested that future releases use 'RC' instead of 'rc' in the Release Candidate version name (ie '-RC2' instead of '-rc2')
+   - so far, the minor disagreement about capital letters does not appear to be enough reason to cancel the '1.0.0-rc1' candidate voting
+
 # Agree to start the Release Process
 
 - Pekko dev mailing list
