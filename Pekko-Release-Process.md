@@ -128,12 +128,20 @@ Checklist for reference:
 [ ] Can compile from source
 
 To compile from the source, please refer to:
+
 https://github.com/apache/incubator-pekko/blob/main/README.md#building-from-source
 
 Some notes about verifying downloads can be found at:
+
 https://pekko.apache.org/download.html#verifying-downloads
 
-Thanks.
+
+Here is my +1.
+
+Thanks,
+
+XXXXXXX (Apache Pekko PPMC member)
+
 ```
 - include the release notes (draft at https://cwiki.apache.org/confluence/display/PEKKO/Pekko+Core+Release+Notes)
     - include the contents as opposed to linking to the URL
