@@ -93,7 +93,7 @@ https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0-RC1/
 
 This release has been signed with a PGP key available here:
 
-https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0-RC1/KEYS
+https://dist.apache.org/repos/dist/dev/incubator/pekko/KEYS
 
 Release Notes:
 
