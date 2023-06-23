@@ -71,7 +71,7 @@ credentials += Credentials("Apache Nexus Repository Manager",
 - be very careful with the [sbt-sonatype](https://github.com/xerial/sbt-sonatype) calls
     - we cannot do a full release until the votes pass
     - `sonatypeRelease` and `sonatypeBundleRelease` are the commands that MUST NOT be used
-- `sbt "sonatypePrepare; sonatypeBundleUpload; sonatypeClose"`
+- `sbt "set ThisBuild / version := \"1.0.0-RC1\"; sonatypePrepare; sonatypeBundleUpload; sonatypeClose"`
 
 # Organise Pekko review and vote
 - basically an email to dev@pekko.apache.org list
