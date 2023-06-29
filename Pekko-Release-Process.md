@@ -8,6 +8,7 @@ Only after passing the 2 votes can the release be finalised. This involves movin
 - https://www.apache.org/legal/release-policy.html
 - https://incubator.apache.org/guides/releasemanagement.html
 - https://incubator.apache.org/cookbook/#two_phase_vote_on_podling_releases
+- https://incubator.apache.org/policy/incubation.html#releases
 
 # Agree to start the Release Process
 
@@ -180,8 +181,6 @@ XXXXXXX (Apache Pekko PPMC member)
 # Build the Release
 - add git tag 'v1.0.0' to the same commit as the accepted RC
 - ensure that this tag is what you have checked out and that you have no uncommitted changes locally
-- Rebuild the Source Release but with version 'v1.0.0' and add them to https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0 (leave the 1.0.0-RC1 folder there too so that people can compare them)
-     - the steps are the same as when we built the RC (see above)
 - Deploy the jars to Apache Maven Repository (staging) building with version 'v1.0.0'
      - leave the 1.0.0-RC1 files in staging for comparison
      - the steps are the same as when we deployed the RC (see above)
