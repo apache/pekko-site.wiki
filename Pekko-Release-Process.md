@@ -45,21 +45,23 @@ credentials += Credentials("Apache Nexus Repository Manager",
 
 - use `git status` to ensure you are using the 'main' branch and have no uncommitted file changes
 - git tag - eg `v1.0.0-RC1`
-- `sbt "set ThisBuild / version := \"1.0.0-RC1\"; sourceDistGenerate"`
+- `sbt "set ThisBuild / version := \"1.0.0\"; sourceDistGenerate"`
+    - NB do not include the 'RC' in version name when building the source distribution
+    - these files need to be released without modification after the vote passes
 - The generated files will appear in `target/dist` directory
 - Use `gpg -ab` to generate `.asc` signatures. You may need to use the `--default-key <SECRET_KEY_ID>` option.
 - add the files to svn - https://dist.apache.org/repos/dist/dev/incubator/pekko (create a dir named after the RC version, eg `1.0.0-RC1`).
     - we've been asked to leave the KEYS file in the root folder as it applies to all releases
     - KEYS (copied from https://github.com/apache/incubator-pekko/blob/main/KEYS - make sure release manager's public key is in the file)
     - 1.0.0-RC1/RELEASE_NOTES-1.0.0.txt (draft at https://cwiki.apache.org/confluence/display/PEKKO/Pekko+Core+Release+Notes)
-    - 1.0.0-RC1/incubating-pekko-src-1.0.0-RC1-20230527.zip
-    - 1.0.0-RC1/incubating-pekko-src-1.0.0-RC1-20230527.zip.asc
-    - 1.0.0-RC1/incubating-pekko-src-1.0.0-RC1-20230527.zip.sha256
-    - 1.0.0-RC1/incubating-pekko-src-1.0.0-RC1-20230527.zip.sha512
-    - 1.0.0-RC1/incubating-pekko-src-1.0.0-RC1-20230527.tgz
-    - 1.0.0-RC1/incubating-pekko-src-1.0.0-RC1-20230527.tgz.asc
-    - 1.0.0-RC1/incubating-pekko-src-1.0.0-RC1-20230527.tgz.sha256
-    - 1.0.0-RC1/incubating-pekko-src-1.0.0-RC1-20230527.tgz.sha512
+    - 1.0.0-RC1/incubating-pekko-src-1.0.0-20230527.zip
+    - 1.0.0-RC1/incubating-pekko-src-1.0.0-20230527.zip.asc
+    - 1.0.0-RC1/incubating-pekko-src-1.0.0-20230527.zip.sha256
+    - 1.0.0-RC1/incubating-pekko-src-1.0.0-20230527.zip.sha512
+    - 1.0.0-RC1/incubating-pekko-src-1.0.0-20230527.tgz
+    - 1.0.0-RC1/incubating-pekko-src-1.0.0-20230527.tgz.asc
+    - 1.0.0-RC1/incubating-pekko-src-1.0.0-20230527.tgz.sha256
+    - 1.0.0-RC1/incubating-pekko-src-1.0.0-20230527.tgz.sha512
 
 # Deploy the jars to Apache Maven Repository (staging)
 - we are not yet releasing, we are just staging the jars for later release
@@ -161,8 +163,8 @@ XXXXXXX (Apache Pekko PPMC member)
 
 # Pekko Vote Rules
 - anyone can vote
-- if we have more approvals than disapprovals, the vote passes
-- we need a minimum of 3 approvals (as long we have more approvals than disapprovals), eg 3 +1s and 2 -1s is a vote for release
+- we need a minimum of 3 approvals from PPMC members
+- if we have more approvals than disapprovals, the vote passes (as long we have more approvals than disapprovals among all voters), eg 3 +1s and 2 -1s is a vote for release
 - the vote can be cancelled by the Release Manager if there is a serious flaw found in the release candidate
 
 # If Pekko Vote Fails
@@ -182,15 +184,14 @@ XXXXXXX (Apache Pekko PPMC member)
 - add git tag 'v1.0.0' to the same commit as the accepted RC
 - ensure that this tag is what you have checked out and that you have no uncommitted changes locally
 - Deploy the jars to Apache Maven Repository (staging) building with version 'v1.0.0'
-     - leave the 1.0.0-RC1 files in staging for comparison
+     - leave the 1.0.0-RC1 jars in staging for comparison
      - the steps are the same as when we deployed the RC (see above)
      - again, do not complete the Maven release yet
-- email the Pekko dev thread to say that release artifacts are staged and invite users to double check that they match the RC artifacts
-- Leave the 1.0.0 artifacts up for 3 business days so that the community can verify that they match the latest
-    successfully voted RC artifact
+- email the Pekko dev thread to say that release jars are staged and invite users to double check that they match the RC jars
+- Leave the 1.0.0 jars up for 3 business days so that the community can verify that they match the latest successfully voted RC jars
 
 # Complete the Release
-- move the release files from https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0 to https://dist.apache.org/repos/dist/release/incubator/pekko
+- move the release files from https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0-RC1 to https://dist.apache.org/repos/dist/release/incubator/pekko
     - ideally use `svn mv`
 - remove the RC files from https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0-RC1
 - once this is committed to svn, you should receive an automated email from `no-reply@reporter.apache.org` with a link to `https://reporter.apache.org/addrelease.html?pekko` or something like that
