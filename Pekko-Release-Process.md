@@ -7,6 +7,7 @@ Only after passing the 2 votes can the release be finalised. This involves movin
 ## Relevant Reading
 - https://www.apache.org/legal/release-policy.html
 - https://incubator.apache.org/guides/releasemanagement.html
+- https://incubator.apache.org/cookbook/#two_phase_vote_on_podling_releases
 
 # Agree to start the Release Process
 
