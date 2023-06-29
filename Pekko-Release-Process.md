@@ -187,7 +187,7 @@ XXXXXXX (Apache Pekko PPMC member)
      - again, do not complete the Maven release yet
 - email the Pekko dev thread to say that release artifacts are staged and invite users to double check that they match the RC artifacts
 - Leave the 1.0.0 artifacts up for 3 business days so that the community can verify that they match the latest
-    succesfully voted RC artifact
+    successfully voted RC artifact
 
 # Complete the Release
 - move the release files from https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0 to https://dist.apache.org/repos/dist/release/incubator/pekko
