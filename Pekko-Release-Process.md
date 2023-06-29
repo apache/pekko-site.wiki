@@ -101,7 +101,7 @@ https://dist.apache.org/repos/dist/dev/incubator/pekko/KEYS
 
 Release Notes:
 
-https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0-RC1/RELEASE_NOTES_1.0.0.txt
+<insert URL here>
 
 Git branch for the release:
 
@@ -121,7 +121,8 @@ In sbt, you can add this resolver.
 resolvers += "Apache Pekko Staging" at "https://repository.apache.org/content/groups/staging"
 
 
-The VOTE will pass if we have more positive votes than negative votes and there must be a minimum of 3 positive votes.
+The VOTE will pass if we have more positive votes than negative votes
+and there must be a minimum of 3 approvals from Pekko PPMC members.
 Anyone voting in favour of the release, could you please provide a list of the checks you have done?
 The vote will be left open until <insert date/time here>.
 
