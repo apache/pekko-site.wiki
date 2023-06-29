@@ -52,8 +52,6 @@ credentials += Credentials("Apache Nexus Repository Manager",
 - Use `gpg -ab` to generate `.asc` signatures. You may need to use the `--default-key <SECRET_KEY_ID>` option.
 - add the files to svn - https://dist.apache.org/repos/dist/dev/incubator/pekko (create a dir named after the RC version, eg `1.0.0-RC1`).
     - we've been asked to leave the KEYS file in the root folder as it applies to all releases
-    - KEYS (copied from https://github.com/apache/incubator-pekko/blob/main/KEYS - make sure release manager's public key is in the file)
-    - 1.0.0-RC1/RELEASE_NOTES-1.0.0.txt (draft at https://cwiki.apache.org/confluence/display/PEKKO/Pekko+Core+Release+Notes)
     - 1.0.0-RC1/incubating-pekko-src-1.0.0-20230527.zip
     - 1.0.0-RC1/incubating-pekko-src-1.0.0-20230527.zip.asc
     - 1.0.0-RC1/incubating-pekko-src-1.0.0-20230527.zip.sha256
