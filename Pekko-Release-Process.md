@@ -174,8 +174,10 @@ XXXXXXX (Apache Pekko PPMC member)
 
 # Apache Incubator vote
 - similar to the Pekko dev vote
-- email the incubator general list to discuss the release (include link to the Pekko dev vote thread)
-- after a day or 2, start a vote thread - that email is very similar to the vote email to the Pekko dev list (include link to the Pekko dev vote thread)
+- email the incubator general list to start a vote thread - that email is very similar to the vote email to the Pekko dev list
+    - include link to the Pekko dev vote thread and to the email that announced the result (https://lists.apache.org/list.html?dev@pekko.apache.org links)
+    - remove anything about the voting rules - Incubator PMC have their own rules
+    - allow at least 3 days for the vote
 
 # If Incubator Vote Fails
 - basically same steps as if the Pekko vote fails
