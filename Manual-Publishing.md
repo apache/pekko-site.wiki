@@ -21,7 +21,6 @@ To publish latest docs:
 ```
 sbt paradox
 cp -r target/paradox/site/main/* content/
-cp src/main/paradox/.htaccess content/
 ```
 
 ## Publish website 
