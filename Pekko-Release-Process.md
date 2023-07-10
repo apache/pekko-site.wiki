@@ -193,7 +193,7 @@ XXXXXXX (Apache Pekko PPMC member)
 - Leave the 1.0.0 jars up for 3 business days so that the community can verify that they match the latest successfully voted RC jars
 
 # Complete the Release
-- move the release files from https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0-RC1 to https://dist.apache.org/repos/dist/release/incubator/pekko
+- move the release files from https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0-RC1 to https://dist.apache.org/repos/dist/release/incubator/pekko/1.0.0
     - ideally use `svn mv`
 - remove the RC files from https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0-RC1
 - once this is committed to svn, you should receive an automated email from `no-reply@reporter.apache.org` with a link to `https://reporter.apache.org/addrelease.html?pekko` or something like that
@@ -201,7 +201,7 @@ XXXXXXX (Apache Pekko PPMC member)
     - we will have a 'Pekko HTTP 1.0.0' in due course so we need to differentiate them
 - use https://repository.apache.org/ UI to release the staged 1.0.0 jars
     - drop the 1.0.0-RC1 jars
-- update the download page in https://github.com/pjfanning/incubator-pekko-site and [publish](https://github.com/apache/incubator-pekko-site/wiki/Manual-Publishing) the updated pages
+- update the [download](https://pekko.apache.org/download.html) page in https://github.com/pjfanning/incubator-pekko-site and [publish](https://github.com/apache/incubator-pekko-site/wiki/Manual-Publishing) the updated pages
     - we need to match the contents of other Apache project download pages
     - https://poi.apache.org/download.html (one example)
     - note the links to the release files are of this format: https://www.apache.org/dyn/closer.lua/poi/release/src/poi-src-5.2.3-20220909.zip
