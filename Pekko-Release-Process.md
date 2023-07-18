@@ -59,14 +59,14 @@ credentials += Credentials("Apache Nexus Repository Manager",
 - Use `gpg -ab` to generate `.asc` signatures. You may need to use the `--default-key <SECRET_KEY_ID>` option.
 - add the files to svn - https://dist.apache.org/repos/dist/dev/incubator/pekko (create a dir named after the RC version, eg `1.0.0-RC1`).
     - we've been asked to leave the KEYS file in the root folder as it applies to all releases
-    - 1.0.0-RC1/incubating-pekko-src-1.0.0-20230527.zip
-    - 1.0.0-RC1/incubating-pekko-src-1.0.0-20230527.zip.asc
-    - 1.0.0-RC1/incubating-pekko-src-1.0.0-20230527.zip.sha256
-    - 1.0.0-RC1/incubating-pekko-src-1.0.0-20230527.zip.sha512
-    - 1.0.0-RC1/incubating-pekko-src-1.0.0-20230527.tgz
-    - 1.0.0-RC1/incubating-pekko-src-1.0.0-20230527.tgz.asc
-    - 1.0.0-RC1/incubating-pekko-src-1.0.0-20230527.tgz.sha256
-    - 1.0.0-RC1/incubating-pekko-src-1.0.0-20230527.tgz.sha512
+    - 1.0.0-RC1/apache-pekko-1.0.0-incubating-src-20230527.zip
+    - 1.0.0-RC1/apache-pekko-1.0.0-incubating-src-20230527.zip.asc
+    - 1.0.0-RC1/apache-pekko-1.0.0-incubating-src-20230527.zip.sha256
+    - 1.0.0-RC1/apache-pekko-1.0.0-incubating-src-20230527.zip.sha512
+    - 1.0.0-RC1/apache-pekko-1.0.0-incubating-src-20230527.tgz
+    - 1.0.0-RC1/apache-pekko-1.0.0-incubating-src-20230527.tgz.asc
+    - 1.0.0-RC1/apache-pekko-1.0.0-incubating-src-20230527.tgz.sha256
+    - 1.0.0-RC1/apache-pekko-1.0.0-incubating-src-20230527.tgz.sha512
 
 # Deploy the jars to Apache Maven Repository (staging)
 - we are not yet releasing, we are just staging the jars for later release
