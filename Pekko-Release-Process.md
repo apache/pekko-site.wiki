@@ -14,6 +14,13 @@ Only after passing the 2 votes can the release be finalised. This involves movin
 
 - Pekko dev mailing list
 
+# Checklist
+
+- Since Pekko modules stores the release notes within the code of the module itself, make sure that that
+the Paradox markdown (i.e. https://github.com/apache/incubator-pekko/blob/main/docs/src/main/paradox/release-notes/index.md
+in the case of Pekko core) has the most update to date release notes for the release in question before the building has begun
+    - Do note that the process of building release notes for the websites is a separate step that is done later
+
 # Build Prerequisites
 
 - There might be a Docker image created but please don't remove the instructions not related to Docker
