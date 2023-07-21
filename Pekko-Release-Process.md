@@ -197,7 +197,8 @@ XXXXXXX (Apache Pekko PPMC member)
      - the steps are the same as when we deployed the RC (see above)
      - again, do not complete the Maven release yet
 - email the Pekko dev thread to say that release jars are staged and invite users to double check that they match the RC jars
-- Leave the 1.0.0 jars up for 3 business days so that the community can verify that they match the latest successfully voted RC jars
+- Leave the 1.0.0 jars up at least 24 hours so that the community can verify that they match the latest successfully voted RC jars
+     - we require at least 1 PPMC member to validate the release jars match the RC jars
 
 # Complete the Release
 - move the release files from https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0-RC1 to https://dist.apache.org/repos/dist/release/incubator/pekko/1.0.0
