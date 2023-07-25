@@ -50,8 +50,10 @@ credentials += Credentials("Apache Nexus Repository Manager",
 
 # Build the Source Release (Candidate)
 
-- use `git status` to ensure you are using the 'main' branch and have no uncommitted file changes
-- git tag - eg `v1.0.0-RC1`
+- Use `git status` to ensure you are using the 'main' branch and have no uncommitted file changes
+  - git tag - eg `v1.0.0-RC1`
+- Make sure that the project is clean by running `sbt +clean`.
+  - This is important as sbt's incremental compiler is not deterministic if existing compiled JVM bytecode exists
 - `sbt "set ThisBuild / version := \"1.0.0\"; sourceDistGenerate"`
     - NB do not include the 'RC' in version name when building the source distribution
     - these files need to be released without modification after the vote passes
