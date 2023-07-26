@@ -38,14 +38,14 @@ in the case of Pekko core) has the most update to date release notes for the rel
 
 ## sbt setup
 
-- add your Apache credentials to `$HOME/.sbt/1.0/sonatype.sbt`
+- Add your Apache credentials to `$HOME/.sbt/sonatype_credentials` (if the file already exists
+then append it after existing entries).
 
-Something like:
 ```
-credentials += Credentials("Apache Nexus Repository Manager",
-        "repository.apache.org",
-        "apache-username",
-        "apache-password")
+realm=Apache Nexus Repository Manager
+host=repository.apache.org
+user=<APACHE ID>
+password=<APACHE PASSWORD>
 ```
 
 # Build the Source Release (Candidate)
