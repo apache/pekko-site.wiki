@@ -52,8 +52,6 @@ password=<APACHE PASSWORD>
 
 - Use `git status` to ensure you are using the 'main' branch and have no uncommitted file changes
   - git tag - eg `v1.0.0-RC1`
-- Make sure that the project is clean by running `sbt +clean`.
-  - This is important as sbt's incremental compiler is not deterministic if existing compiled JVM bytecode exists
 - `sbt "set ThisBuild / version := \"1.0.0\"; sourceDistGenerate"`
     - NB do not include the 'RC' in version name when building the source distribution
     - these files need to be released without modification after the vote passes
@@ -71,8 +69,10 @@ password=<APACHE PASSWORD>
 # Deploy the jars to Apache Maven Repository (staging)
 - we are not yet releasing, we are just staging the jars for later release
 - use `git status` to ensure you are using the 'main' branch and have no uncommitted file changes
-- Use JDK 11 when running these sbt commands
+- Use the appropriate JDK when running these sbt commands
     - double check by running `java -version`
+- Make sure that the project is clean by running `sbt +clean`.
+  - This is important as sbt's incremental compiler is not deterministic if existing compiled JVM bytecode exists
 - `sbt "set ThisBuild / version := \"1.0.0-RC1\"; +publishSigned"`
 - before proceeding to the Sonatype upload, please check the output from the `publishSigned` run
     - there might be plenty of warnings about scaladoc but check to see if there were issues with graphviz calls
