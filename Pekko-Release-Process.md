@@ -146,10 +146,15 @@ Checklist for reference:
 [ ] No unexpected binary files
 [ ] All source files have ASF headers
 [ ] Can compile from source
+[ ] Can verify the binary build
 
 To compile from the source, please refer to:
 
 https://github.com/apache/incubator-pekko/blob/main/README.md#building-from-source
+
+To verify the binary build, please refer to:
+
+https://github.com/apache/incubator-pekko/blob/main/README.md#verifying-the-binary-build
 
 Some notes about verifying downloads can be found at:
 
@@ -199,6 +204,32 @@ XXXXXXX (Apache Pekko PPMC member)
 - email the Pekko dev thread to say that release jars are staged and invite users to double check that they match the RC jars
 - Leave the 1.0.0 jars up at least 24 hours so that the community can verify that they match the latest successfully voted RC jars
      - we require at least 1 PPMC member to validate the release jars match the RC jars
+
+# Verifying the binary build
+- Pekko projects use [sbt-reproducible-builds](https://github.com/raboof/sbt-reproducible-builds) as a tool to verify that
+the jars built in the [Build the Release](#build-the-release) step can be reproduced and hence verified by the community.
+  - The tool works by creating binaries locally and comparing them against a Maven repository
+  - By default the Pekko projects check against Apache Staging repo (i.e. `https://repository.apache.org/content/groups/staging/`) since this
+  is where binaries are meant to sit while the voting is happening
+    - If needed its possible to override this, i.e. by running `sbt "set ThisBuild / reproducibleBuildsCheckResolver := Resolver.DefaultMavenRepository; shell"`
+      - Note that its important that you override the `ThisBuild / reproducibleBuildsCheckResolver` in this manner because otherwise the project will be in a dirty VCS state which causes the project to build as a snapshot
+  - First run `sbt +clean` and then run `sbt ++2.12 reproducibleBuildsCheck`/`sbt ++2.13 reproducibleBuildsCheck` respectively to check
+  that your binary build matches what the release manager has deployed.
+    - Scala 3 is not yet support due to the compiler not creating deterministic binaries, see https://github.com/apache/incubator-pekko/issues/325
+  - Then check sbt's output to see if there are any potential problems, i.e.
+      ```
+      [info] # `pekko-bench-jmh_2.12-1.0.1-RC1.buildinfo`: NOT OK
+      [info]
+      [info] - pekko-bench-jmh_2.12-1.0.1-RC1.jar: Missing in theirs but present in ours
+      [info] - pekko-bench-jmh_2.12-1.0.1-RC1.pom: Missing in theirs but present in ours
+      ```
+      Is usually a red herring since the tool will try and check against all possible artifacts (even though some are intentionally not designed 
+      to be deployed), see https://github.com/raboof/sbt-reproducible-builds/issues/257. What you need to look out for are cases like this
+      ```
+      [info] - pekko-remote_2.13-1.0.1.jar: Mismatch: our 95c34c631ecc11ffd02b9d823977167e72dbe5ebd9127d15e68c7bd0173c79f144f5bd8391f74e1b641f973a62fb3755c7ce0669e04394b5b44d6bca63dc424a did not match their 8b3bbdf2c962b23f49d493da1bd3f43de7bfe0d7b19399133fd549dc9fb7d3c464258e44d8d15d489f7ca44547cabe35698fde270816f537111e78a2817a8820
+      ```
+      Then it indicates there was a problem.
+    
 
 # Complete the Release
 - move the release files from https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0-RC1 to https://dist.apache.org/repos/dist/release/incubator/pekko/1.0.0
