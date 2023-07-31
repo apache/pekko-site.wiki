@@ -209,6 +209,7 @@ XXXXXXX (Apache Pekko PPMC member)
 - Pekko projects use [sbt-reproducible-builds](https://github.com/raboof/sbt-reproducible-builds) as a tool to verify that
 the jars built in the [Build the Release](#build-the-release) step can be reproduced and hence verified by the community.
   - The tool works by creating binaries locally and comparing them against a Maven repository
+  - you may need to install [diffoscope](https://diffoscope.org/) which sbt-reproducible-builds uses to diff the files
   - By default the Pekko projects check against Apache Staging repo (i.e. `https://repository.apache.org/content/groups/staging/`) since this
   is where binaries are meant to sit while the voting is happening
     - If needed its possible to override this, i.e. by running `sbt "set ThisBuild / reproducibleBuildsCheckResolver := Resolver.DefaultMavenRepository; shell"`
