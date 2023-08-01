@@ -251,8 +251,10 @@ the jars built in the [Build the Release](#build-the-release) step can be reprod
     - the page this returns shows links to https://dlcdn.apache.org/poi/release/src/poi-src-5.2.3-20220909.zip
     - the files that we add to https://dist.apache.org/repos/dist/release/incubator/pekko will automatically be copied to https://dlcdn.apache.org (but it can take a while)
 - send emails to Pekko users and dev lists - use a subject like `[ANNOUNCE] Apache Pekko 1.0.0 released`
+    - example: https://lists.apache.org/thread/c10qoktyq0tv7t1bo14nxv2dt3s3sf2b
 - also to [Incubator General list](https://lists.apache.org/list.html?general@incubator.apache.org)
 - also to [Apache Announce list](https://lists.apache.org/list.html?announce@apache.org)
+    - ensure that you have updated the [download](https://pekko.apache.org/download.html) page first
     - this list is curated and don't be surprised if they bounce it back to you requesting fixes
 
 
