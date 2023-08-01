@@ -244,11 +244,12 @@ the jars built in the [Build the Release](#build-the-release) step can be reprod
 - update the [download](https://pekko.apache.org/download.html) page in https://github.com/pjfanning/incubator-pekko-site and [publish](https://github.com/apache/incubator-pekko-site/wiki/Manual-Publishing) the updated pages
     - we need to match the contents of other Apache project download pages
     - https://poi.apache.org/download.html (one example)
+    - there are some download links already - so try to match those
+    - we only need to link to most recent version of each module - there is already a general purpose link for to [archives.apache.org](https://archive.apache.org/dist/incubator/pekko/)
     - note the links to the release files are of this format: https://www.apache.org/dyn/closer.lua/poi/release/src/poi-src-5.2.3-20220909.zip
         - see https://www.apache.org/legal/release-policy.html#host-GA
     - the page this returns shows links to https://dlcdn.apache.org/poi/release/src/poi-src-5.2.3-20220909.zip
-    - we will need to play around with variants of these URLs to see what way our release files are exposed
-    - the files that we add to https://dist.apache.org/repos/dist/release/incubator/pekko will automatically be copied to https://dlcdn.apache.org
+    - the files that we add to https://dist.apache.org/repos/dist/release/incubator/pekko will automatically be copied to https://dlcdn.apache.org (but it can take a while)
 - send emails to Pekko users and dev lists - use a subject like `[ANNOUNCE] Apache Pekko 1.0.0 released`
 - also to [Incubator General list](https://lists.apache.org/list.html?general@incubator.apache.org)
 - also to [Apache Announce list](https://lists.apache.org/list.html?announce@apache.org)
