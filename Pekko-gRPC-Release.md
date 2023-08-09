@@ -30,6 +30,9 @@ Don't forget to fix the directory name to replace the `me` bit.
 
 #### Steps
 * Use `git status` to double check that you have no uncommitted files and check you have the right commit
+* setup 2 environment variables with your Apache username and password
+  * NEXUS_USER
+  * NEXUS_PW
 * cd gradle-plugin
 * `./gradlew clean publish`
 * The version number is derived using a call to sbt so the version should be based on the git tag that you added for the release
