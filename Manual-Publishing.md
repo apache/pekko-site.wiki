@@ -19,9 +19,11 @@ mkdir content
 
 To publish latest docs:
 ```
-sbt paradox
-cp -r target/paradox/site/main/* content/
+sbt clean paradox
+cp -r target/paradox/site/main/. content/
 ```
+The `.` means that hidden files like `.htaccess` will be copied.
+
 
 ## Publish website 
 * Perform `git add` on the affected files and `git commit`.
