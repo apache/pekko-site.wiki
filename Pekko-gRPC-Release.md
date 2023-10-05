@@ -6,6 +6,12 @@ The git repo that this doc refers to is https://github.com/apache/incubator-pekk
 * Use Java 8 for this release
 * When writing files to https://dist.apache.org/repos/dist/dev/incubator/pekko, prefix the dirs with `GRPC`, eg `GRPC-1.0.0-RC1`.
   * we don't want to confuse the Pekko gRPC 1.0.0-RC1 with the core 1.0.0-RC1
+* Run the following sbt commands before sonatype publishing. The scala version will need to match the crossScalaVersions declared in the sbt files. The `!` is needed after the version number or it will not work. `codegen` is an sbt plugin and sbt will normally just publish scala 2.12 artifacts ([background](https://github.com/apache/incubator-pekko-grpc/pull/181)). 
+
+```
+sbt ++2.13.11! codegen/publishSigned
+sbt ++3.3.1! codegen/publishSigned
+```
 
 ### Gradle Plugin
 
