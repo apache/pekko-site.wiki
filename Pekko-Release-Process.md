@@ -119,7 +119,11 @@ If anyone finds any serious problems with these jars, please also notify us on t
 
 https://repository.apache.org/content/groups/staging/org/apache/pekko/
 
-In sbt, you can add this resolver.
+For sbt 1.9.4 or greater you can add this resolver
+
+resolvers += Resolver.ApacheMavenStagingRepo
+
+Otherwise for older versions of sbt
 
 resolvers += "Apache Pekko Staging" at "https://repository.apache.org/content/groups/staging"
 
