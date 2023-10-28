@@ -52,7 +52,7 @@ password=<APACHE PASSWORD>
 
 - Use `git status` to ensure you are using the 'main' branch and have no uncommitted file changes
   - git tag - eg `v1.0.0-RC1`
-- `sbt "set ThisBuild / version := \"1.0.0\"; sourceDistGenerate"`
+- `sbt "set ThisBuild / version := \"1.0.0\"; signedSourceDistGenerate"`
     - NB do not include the 'RC' in version name when building the source distribution
     - these files need to be released without modification after the vote passes
 - The generated files will appear in `target/dist` directory
