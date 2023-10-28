@@ -56,7 +56,6 @@ password=<APACHE PASSWORD>
     - NB do not include the 'RC' in version name when building the source distribution
     - these files need to be released without modification after the vote passes
 - The generated files will appear in `target/dist` directory
-- Use `gpg -ab` to generate `.asc` signatures. You may need to use the `--default-key <SECRET_KEY_ID>` option.
 - add the files to svn - https://dist.apache.org/repos/dist/dev/incubator/pekko (create a dir named after the RC version, eg `1.0.0-RC1`).
     - we've been asked to leave the KEYS file in the root folder as it applies to all releases
     - 1.0.0-RC1/apache-pekko-1.0.0-incubating-src-20230527.tgz
