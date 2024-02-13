@@ -34,7 +34,7 @@ in the case of Pekko core) has the most update to date release notes for the rel
 
 - Use a gpg key that has your 'apache.org' email address associated with it.
 - There is a good write up about how GPG is set up for doing releases at https://github.com/sbt/sbt-ci-release#gpg
-- Export your public key and add it to https://github.com/apache/incubator-pekko/blob/main/KEYS
+- Export your public key and add it to https://github.com/apache/incubator-pekko/blob/main/KEYS as documented in that file
 
 ## sbt setup
 
