@@ -58,19 +58,26 @@ password=<APACHE PASSWORD>
 - The generated files will appear in `target/dist` directory
 - If you used `sourceDistGenerate` above, use `gpg -ab` to generate `.asc` signatures. You may need to use the `--default-key <SECRET_KEY_ID>` option.
 - add the files to svn - https://dist.apache.org/repos/dist/dev/incubator/pekko (create a dir named after the RC version, eg `1.0.0-RC1`).
-    - we've been asked to leave the KEYS file in the root folder as it applies to all releases
-    - 1.0.0-RC1/apache-pekko-1.0.0-incubating-src-20230527.tgz
-    - 1.0.0-RC1/apache-pekko-1.0.0-incubating-src-20230527.tgz.asc
-    - 1.0.0-RC1/apache-pekko-1.0.0-incubating-src-20230527.tgz.sha512
+    - svn co https://dist.apache.org/repos/dist/dev/incubator/pekko/ pekko-dist
+    - cd pekko-dist
+    - cp /path/to/KEYS .
+    - mkdir 1.0.0-RC1
+    - cd 1.0.0-RC1
+    - cp /path/to/apache-pekko-1.0.0-incubating-src-20230527.tgz .
+    - cp /path/to/apache-pekko-1.0.0-incubating-src-20230527.tgz.asc .
+    - cp /path/to/apache-pekko-1.0.0-incubating-src-20230527.tgz.sha512 .
+    - cd ..
+    - svn add KEYS 1.0.0-RC1
+    - svn commit -m "Pekko 1.0.0-RC1"
 
 # Deploy the jars to Apache Maven Repository (staging)
 - we are not yet releasing, we are just staging the jars for later release
 - use `git status` to ensure you are using the 'main' branch and have no uncommitted file changes
 - Use the appropriate JDK when running these sbt commands
-    - double check by running `java -version`
+    - double check by running `java -version` and watching the first line of the sbt startup
 - Make sure that the project is clean by running `sbt +clean`.
   - This is important as sbt's incremental compiler is not deterministic if existing compiled JVM bytecode exists
-- `sbt "clean; set ThisBuild / version := \"1.0.0-RC1\"; +publishSigned"`
+- `sbt "set ThisBuild / version := \"1.0.0-RC1\"; +publishSigned"`
 - before proceeding to the Sonatype upload, please check the output from the `publishSigned` run
     - there might be plenty of warnings about scaladoc but check to see if there were issues with graphviz calls
     - if you have graphviz errors, you should check that you have an up to date version installed
