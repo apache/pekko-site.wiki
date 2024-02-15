@@ -52,10 +52,11 @@ password=<APACHE PASSWORD>
 
 - Use `git status` to ensure you are using the 'main' branch and have no uncommitted file changes
   - git tag - eg `v1.0.0-RC1`
-- `sbt "set ThisBuild / version := \"1.0.0\"; signedSourceDistGenerate"`
+- `sbt "set ThisBuild / version := \"1.0.0\"; signedSourceDistGenerate"` (or `sbt "set ThisBuild / version := \"1.0.0\"; sourceDistGenerate"`)
     - NB do not include the 'RC' in version name when building the source distribution
     - these files need to be released without modification after the vote passes
 - The generated files will appear in `target/dist` directory
+- If you used `sourceDistGenerate` above, use `gpg -ab` to generate `.asc` signatures. You may need to use the `--default-key <SECRET_KEY_ID>` option.
 - add the files to svn - https://dist.apache.org/repos/dist/dev/incubator/pekko (create a dir named after the RC version, eg `1.0.0-RC1`).
     - we've been asked to leave the KEYS file in the root folder as it applies to all releases
     - 1.0.0-RC1/apache-pekko-1.0.0-incubating-src-20230527.tgz
