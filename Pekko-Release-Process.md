@@ -52,7 +52,7 @@ password=<APACHE PASSWORD>
 
 - Use `git status` to ensure you are using the 'main' branch and have no uncommitted file changes
   - git tag - eg `v1.0.0-RC1`
-- `sbt "set ThisBuild / version := \"1.0.0\"; signedSourceDistGenerate"` (or `sbt "set ThisBuild / version := \"1.0.0\"; sourceDistGenerate"`)
+- `sbt "clean; set ThisBuild / version := \"1.0.0\"; signedSourceDistGenerate"` (or `sbt "clean; set ThisBuild / version := \"1.0.0\"; sourceDistGenerate"`)
     - NB do not include the 'RC' in version name when building the source distribution
     - these files need to be released without modification after the vote passes
 - The generated files will appear in `target/dist` directory
@@ -70,7 +70,7 @@ password=<APACHE PASSWORD>
     - double check by running `java -version`
 - Make sure that the project is clean by running `sbt +clean`.
   - This is important as sbt's incremental compiler is not deterministic if existing compiled JVM bytecode exists
-- `sbt "set ThisBuild / version := \"1.0.0-RC1\"; +publishSigned"`
+- `sbt "clean; set ThisBuild / version := \"1.0.0-RC1\"; +publishSigned"`
 - before proceeding to the Sonatype upload, please check the output from the `publishSigned` run
     - there might be plenty of warnings about scaladoc but check to see if there were issues with graphviz calls
     - if you have graphviz errors, you should check that you have an up to date version installed
