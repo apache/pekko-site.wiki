@@ -38,6 +38,8 @@ in the case of Pekko core) has the most update to date release notes for the rel
 
 ## sbt setup
 
+- Add `credentials += Credentials(Path.userHome / ".sbt" / "sonatype_credentials")` to your `$HOME/.sbt/1.0/sonatype.sbt`
+
 - Add your Apache credentials to `$HOME/.sbt/sonatype_credentials` (if the file already exists
 then append it after existing entries).
 
