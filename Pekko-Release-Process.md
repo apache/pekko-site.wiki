@@ -89,6 +89,7 @@ password=<APACHE PASSWORD>
     - we cannot do a full release until the votes pass
     - `sonatypeRelease` and `sonatypeBundleRelease` are the commands that MUST NOT be used
 - `sbt "set ThisBuild / version := \"1.0.0-RC1\"; sonatypePrepare; sonatypeBundleUpload; sonatypeClose"`
+    - sometimes the 'close' fails due to sonatype not finding your public key in the keyservers, even when they are there. In that case, log into https://repository.apache.org with your Apache credentials, go to 'Staging Repositories', find the relevant repository, and manually trigger the 'close' again.
 
 # Organise Pekko review and vote
 - basically an email to dev@pekko.apache.org list
