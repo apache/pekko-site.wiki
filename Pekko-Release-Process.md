@@ -198,6 +198,7 @@ XXXXXXX (Apache Pekko PPMC member)
 
 # Apache Incubator vote
 - similar to the Pekko dev vote
+- we need a minimum of 3 approvals from [Incubator PMC members](https://whimsy.apache.org/roster/committee/incubator)
 - email the incubator general list to start a vote thread - that email is very similar to the vote email to the Pekko dev list
     - include link to the Pekko dev vote thread and to the email that announced the result (https://lists.apache.org/list.html?dev@pekko.apache.org links)
     - remove anything about the voting rules - Incubator PMC have their own rules
