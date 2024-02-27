@@ -206,7 +206,7 @@ XXXXXXX (Apache Pekko PPMC member)
 - basically same steps as if the Pekko vote fails
 
 # Build the Release
-- add git tag 'v1.0.0' to the same commit as the accepted RC
+- add git tag 'v1.0.0' to the same commit as the accepted RC and push it
 - ensure that this tag is what you have checked out and that you have no uncommitted changes locally
 - Deploy the jars to Apache Maven Repository (staging) building with version 'v1.0.0'
      - leave the 1.0.0-RC1 jars in staging for comparison
