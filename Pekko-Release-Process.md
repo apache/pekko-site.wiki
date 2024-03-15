@@ -252,7 +252,7 @@ the jars built in the [Build the Release](#build-the-release) step can be reprod
     - we will have a 'Pekko HTTP 1.0.0' in due course so we need to differentiate them
 - use https://repository.apache.org/ UI to release the staged 1.0.0 jars
     - drop the 1.0.0-RC1 jars
-- update the [download](https://pekko.apache.org/download.html) page in https://github.com/pjfanning/incubator-pekko-site and [publish](https://github.com/apache/incubator-pekko-site/wiki/Manual-Publishing) the updated pages
+- update the [download](https://pekko.apache.org/download.html) page in https://github.com/apache/incubator-pekko-site and [publish](https://github.com/apache/incubator-pekko-site/wiki/Manual-Publishing) the updated pages
     - we need to match the contents of other Apache project download pages
     - https://poi.apache.org/download.html (one example)
     - there are some download links already - so try to match those
