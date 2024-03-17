@@ -267,6 +267,6 @@ the jars built in the [Build the Release](#build-the-release) step can be reprod
 - also to [Apache Announce list](https://lists.apache.org/list.html?announce@apache.org)
     - ensure that you have updated the [download](https://pekko.apache.org/download.html) page first
     - this list is curated and don't be surprised if they bounce it back to you requesting fixes
-    - you can only send emails to announce@apache.org from your designated @apache.org email so make sure that you have [mail-relay service](https://infra.apache.org/committer-email.html) setup
+    - you can only send emails to announce@apache.org from your designated @apache.org email so make sure that you have [SMTP outgoing mail-relay service](https://infra.apache.org/committer-email.html) setup.
 
 
