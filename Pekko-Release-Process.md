@@ -140,7 +140,7 @@ resolvers += "Apache Pekko Staging" at "https://repository.apache.org/content/gr
 
 
 The VOTE will pass if we have more positive votes than negative votes
-and there must be a minimum of 3 approvals from Pekko PPMC members.
+and there must be a minimum of 3 approvals from Pekko PMC members.
 Anyone voting in favour of the release, could you please provide a list of the checks you have done?
 The vote will be left open until <insert date/time here>.
 
@@ -177,7 +177,7 @@ Here is my +1.
 
 Thanks,
 
-XXXXXXX (Apache Pekko PPMC member)
+XXXXXXX (Apache Pekko PMC member)
 
 ```
 - include the release notes (draft at https://cwiki.apache.org/confluence/display/PEKKO/Pekko+Core+Release+Notes)
@@ -205,7 +205,7 @@ XXXXXXX (Apache Pekko PPMC member)
      - again, do not complete the Maven release yet
 - email the Pekko dev thread to say that release jars are staged and invite users to double check that they match the RC jars
 - Leave the 1.0.0 jars up at least 24 hours so that the community can verify that they match the latest successfully voted RC jars
-     - we require at least 1 PPMC member to validate the release jars match the RC jars
+     - we require at least 1 PMC member to validate the release jars match the RC jars
 
 # Verifying the binary build
 - Pekko projects use [sbt-reproducible-builds](https://github.com/raboof/sbt-reproducible-builds) as a tool to verify that
