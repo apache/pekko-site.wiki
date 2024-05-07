@@ -1,9 +1,11 @@
-The release is managed by a Release Manager (a human) and involves building and deploying artifacts (including generating SHA digests and PGP signatures for them). Emails must be sent to Apache mailing lists and a vote arranged. In fact 2 votes, one among the Pekko community and if that passes, we must organise a vote among the Apache Incubator community.
+The release is managed by a Release Manager (a human) and involves building and deploying artifacts (including generating SHA digests and PGP signatures for them). Emails must be sent to Apache mailing lists and a vote arranged.
 
 Only after passing the 2 votes can the release be finalised. This involves moving the release artifacts to official Apache release repo (from the staging repo). We also need to release the Maven artifacts. The Pekko web site must be updated to include links to download the release. Emails are also sent out announcing the release.
 
 ## Relevant Reading
 - https://www.apache.org/legal/release-policy.html
+
+### Old Incubator links
 - https://incubator.apache.org/guides/releasemanagement.html
 - https://incubator.apache.org/cookbook/#two_phase_vote_on_podling_releases
 - https://incubator.apache.org/policy/incubation.html#releases
@@ -15,7 +17,7 @@ Only after passing the 2 votes can the release be finalised. This involves movin
 # Checklist
 
 - Since Pekko modules stores the release notes within the code of the module itself, make sure that that
-the Paradox markdown (i.e. https://github.com/apache/incubator-pekko/blob/main/docs/src/main/paradox/release-notes/index.md
+the Paradox markdown (i.e. https://github.com/apache/pekko/blob/main/docs/src/main/paradox/release-notes/index.md
 in the case of Pekko core) has the most update to date release notes for the release in question before the building has begun
     - Do note that the process of building release notes for the websites is a separate step that is done later
 
@@ -32,7 +34,7 @@ in the case of Pekko core) has the most update to date release notes for the rel
 
 - Use a gpg key that has your 'apache.org' email address associated with it.
 - There is a good write up about how GPG is set up for doing releases at https://github.com/sbt/sbt-ci-release#gpg
-- Export your public key and add it to https://github.com/apache/incubator-pekko/blob/main/KEYS as documented in that file
+- Export your public key and add it to https://github.com/apache/pekko/blob/main/KEYS as documented in that file
 - Upload it to https://keys.openpgp.org/
 
 ## sbt setup
@@ -58,15 +60,15 @@ password=<APACHE PASSWORD>
     - these files need to be released without modification after the vote passes
 - The generated files will appear in `target/dist` directory
 - If you used `sourceDistGenerate` above, use `gpg -ab` to generate `.asc` signatures. You may need to use the `--default-key <SECRET_KEY_ID>` option.
-- add the files to svn - https://dist.apache.org/repos/dist/dev/incubator/pekko (create a dir named after the RC version, eg `1.0.0-RC1`).
-    - svn co https://dist.apache.org/repos/dist/dev/incubator/pekko/ pekko-dist
+- add the files to svn - https://dist.apache.org/repos/dist/dev/pekko (create a dir named after the RC version, eg `1.0.0-RC1`).
+    - svn co https://dist.apache.org/repos/dist/dev/pekko/ pekko-dist
     - cd pekko-dist
     - cp /path/to/KEYS .
     - mkdir 1.0.0-RC1
     - cd 1.0.0-RC1
-    - cp /path/to/apache-pekko-1.0.0-incubating-src-20230527.tgz .
-    - cp /path/to/apache-pekko-1.0.0-incubating-src-20230527.tgz.asc .
-    - cp /path/to/apache-pekko-1.0.0-incubating-src-20230527.tgz.sha512 .
+    - cp /path/to/apache-pekko-1.0.0-src-20230527.tgz .
+    - cp /path/to/apache-pekko-1.0.0-src-20230527.tgz.asc .
+    - cp /path/to/apache-pekko-1.0.0-src-20230527.tgz.sha512 .
     - cd ..
     - svn add KEYS 1.0.0-RC1
     - svn commit -m "Pekko 1.0.0-RC1"
@@ -93,11 +95,11 @@ password=<APACHE PASSWORD>
 - basically an email to dev@pekko.apache.org list
 - this is based on https://lists.apache.org/thread/v1cw3rtkwbysl2n606n4rqchf7k0x4f4 and https://lists.apache.org/thread/05g171bk4k08krhvrs46v6hym7lrnc4j
 ```
-Subject: [VOTE] Release Apache Pekko(incubating) 1.0.0-RC1
+Subject: [VOTE] Release Apache Pekko 1.0.0-RC1
 
 Hello Pekko Community,
 
-This is a call for a vote to release Apache Pekko(incubating) version 1.0.0-RC1.
+This is a call for a vote to release Apache Pekko version 1.0.0-RC1.
 
 The discussion thread:
 
@@ -105,11 +107,11 @@ The discussion thread:
 
 The release candidate:
 
-https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0-RC1/
+https://dist.apache.org/repos/dist/dev/pekko/1.0.0-RC1/
 
 This release has been signed with a PGP key available here:
 
-https://downloads.apache.org/incubator/pekko/KEYS
+https://downloads.apache.org/pekko/KEYS
 
 Release Notes:
 
@@ -117,7 +119,7 @@ Release Notes:
 
 Git branch for the release:
 
-https://github.com/apache/incubator-pekko/tree/v1.0.0-RC1
+https://github.com/apache/pekko/tree/v1.0.0-RC1
 Git commit ID: <insert ID here> 
 
 Please download, verify, and test.
@@ -160,11 +162,11 @@ Checklist for reference:
 
 To compile from the source, please refer to:
 
-https://github.com/apache/incubator-pekko/blob/main/README.md#building-from-source
+https://github.com/apache/pekko/blob/main/README.md#building-from-source
 
 To verify the binary build, please refer to:
 
-https://github.com/apache/incubator-pekko/blob/main/README.md#verifying-the-binary-build
+https://github.com/apache/pekko/blob/main/README.md#verifying-the-binary-build
 
 Some notes about verifying downloads can be found at:
 
@@ -185,25 +187,14 @@ XXXXXXX (Apache Pekko PPMC member)
 
 # Pekko Vote Rules
 - anyone can vote
-- we need a minimum of 3 approvals from PPMC members
+- we need a minimum of 3 approvals from Pekko PMC members
 - if we have more approvals than disapprovals, the vote passes (as long we have more approvals than disapprovals among all voters), eg 3 +1s and 2 -1s is a vote for release
 - the vote can be cancelled by the Release Manager if there is a serious flaw found in the release candidate
 
 # If Pekko Vote Fails
-- delete the RC files in https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0-RC1
+- delete the RC files in https://dist.apache.org/repos/dist/dev/pekko/1.0.0-RC1
 - use https://repository.apache.org/ UI to remove the staged jars
 - respond to the email thread announcing the result
-
-# Apache Incubator vote
-- similar to the Pekko dev vote
-- we need a minimum of 3 approvals from [Incubator PMC members](https://whimsy.apache.org/roster/committee/incubator)
-- email the incubator general list to start a vote thread - that email is very similar to the vote email to the Pekko dev list
-    - include link to the Pekko dev vote thread and to the email that announced the result (https://lists.apache.org/list.html?dev@pekko.apache.org links)
-    - remove anything about the voting rules - Incubator PMC have their own rules
-    - allow at least 3 days for the vote
-
-# If Incubator Vote Fails
-- basically same steps as if the Pekko vote fails
 
 # Build the Release
 - add git tag 'v1.0.0' to the same commit as the accepted RC and push it
@@ -227,7 +218,7 @@ the jars built in the [Build the Release](#build-the-release) step can be reprod
       - Note that its important that you override the `ThisBuild / reproducibleBuildsCheckResolver` in this manner because otherwise the project will be in a dirty VCS state which causes the project to build as a snapshot
   - First run `sbt +clean` and then run `sbt ++2.12 reproducibleBuildsCheck`/`sbt ++2.13 reproducibleBuildsCheck` respectively to check
   that your binary build matches what the release manager has deployed.
-    - Scala 3 is not yet support due to the compiler not creating deterministic binaries, see https://github.com/apache/incubator-pekko/issues/325
+    - Scala 3 is not yet support due to the compiler not creating deterministic binaries, see https://github.com/apache/pekko/issues/325
   - Then check sbt's output to see if there are any potential problems, i.e.
       ```
       [info] # `pekko-bench-jmh_2.12-1.0.1-RC1.buildinfo`: NOT OK
@@ -244,26 +235,25 @@ the jars built in the [Build the Release](#build-the-release) step can be reprod
     
 
 # Complete the Release
-- move the release files from https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0-RC1 to https://dist.apache.org/repos/dist/release/incubator/pekko/1.0.0
+- move the release files from https://dist.apache.org/repos/dist/dev/pekko/1.0.0-RC1 to https://dist.apache.org/repos/dist/release/pekko/1.0.0
     - ideally use `svn mv`
-- remove the RC files from https://dist.apache.org/repos/dist/dev/incubator/pekko/1.0.0-RC1
+- remove the RC files from https://dist.apache.org/repos/dist/dev/pekko/1.0.0-RC1
 - once this is committed to svn, you should receive an automated email from `no-reply@reporter.apache.org` with a link to `https://reporter.apache.org/addrelease.html?pekko` or something like that
     - follow that link and record the release and the date - prefix the release, eg 'Pekko 1.0.0'
     - we will have a 'Pekko HTTP 1.0.0' in due course so we need to differentiate them
 - use https://repository.apache.org/ UI to release the staged 1.0.0 jars
     - drop the 1.0.0-RC1 jars
-- update the [download](https://pekko.apache.org/download.html) page in https://github.com/apache/incubator-pekko-site and [publish](https://github.com/apache/incubator-pekko-site/wiki/Manual-Publishing) the updated pages
+- update the [download](https://pekko.apache.org/download.html) page in https://github.com/apache/pekko-site and [publish](https://github.com/apache/pekko-site/wiki/Manual-Publishing) the updated pages
     - we need to match the contents of other Apache project download pages
     - https://poi.apache.org/download.html (one example)
     - there are some download links already - so try to match those
-    - we only need to link to most recent version of each module - there is already a general purpose link for to [archives.apache.org](https://archive.apache.org/dist/incubator/pekko/)
+    - we only need to link to most recent version of each module - there is already a general purpose link for to [archives.apache.org](https://archive.apache.org/dist/pekko/)
     - note the links to the release files are of this format: https://www.apache.org/dyn/closer.lua/poi/release/src/poi-src-5.2.3-20220909.zip
         - see https://www.apache.org/legal/release-policy.html#host-GA
     - the page this returns shows links to https://dlcdn.apache.org/poi/release/src/poi-src-5.2.3-20220909.zip
-    - the files that we add to https://dist.apache.org/repos/dist/release/incubator/pekko will automatically be copied to https://dlcdn.apache.org (but it can take a while)
+    - the files that we add to https://dist.apache.org/repos/dist/release/pekko will automatically be copied to https://dlcdn.apache.org (but it can take a while)
 - send emails to Pekko users and dev lists - use a subject like `[ANNOUNCE] Apache Pekko 1.0.0 released`
     - example: https://lists.apache.org/thread/c10qoktyq0tv7t1bo14nxv2dt3s3sf2b
-- also to [Incubator General list](https://lists.apache.org/list.html?general@incubator.apache.org)
 - also to [Apache Announce list](https://lists.apache.org/list.html?announce@apache.org)
     - ensure that you have updated the [download](https://pekko.apache.org/download.html) page first
     - this list is curated and don't be surprised if they bounce it back to you requesting fixes
