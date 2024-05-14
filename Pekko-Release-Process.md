@@ -166,7 +166,7 @@ https://github.com/apache/pekko/blob/main/README.md#building-from-source
 
 To verify the binary build, please refer to:
 
-https://github.com/apache/pekko/blob/main/README.md#verifying-the-binary-build
+https://github.com/apache/pekko-site/wiki/Pekko-Release-Process#verifying-the-binary-build
 
 Some notes about verifying downloads can be found at:
 
