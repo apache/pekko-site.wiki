@@ -1,8 +1,8 @@
 This just highlights the diffs from https://github.com/apache/incubator-pekko-site/wiki/Pekko-Release-Process
 
-The git repo that this doc refers to is https://github.com/apache/incubator-pekko-http
+The git repo that this doc refers to is https://github.com/apache/pekko-http
 
 ## Diffs
 * Use Java 8 for this release
-* When writing files to https://dist.apache.org/repos/dist/dev/incubator/pekko, prefix the dirs with `HTTP`, eg `HTTP-1.0.0-RC1`.
+* When writing files to https://dist.apache.org/repos/dist/dev/pekko, prefix the dirs with `HTTP`, eg `HTTP-1.0.0-RC1`.
   * we don't want to confuse the Pekko HTTP 1.0.0-RC1 with the core 1.0.0-RC1
