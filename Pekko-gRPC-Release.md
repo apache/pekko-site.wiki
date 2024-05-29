@@ -9,8 +9,8 @@ The git repo that this doc refers to is https://github.com/apache/pekko-grpc
 * Run the following sbt commands before sonatype publishing. The scala version will need to match the crossScalaVersions declared in the sbt files. The `!` is needed after the version number or it will not work. `codegen` is an sbt plugin and sbt will normally just publish scala 2.12 artifacts ([background](https://github.com/apache/pekko-grpc/pull/181)). 
 
 ```
-sbt ++2.13.12! codegen/publishSigned
-sbt ++3.3.1! codegen/publishSigned
+sbt ++2.13.14! codegen/publishSigned
+sbt ++3.3.3! codegen/publishSigned
 ```
 
 ### Gradle Plugin
