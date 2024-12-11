@@ -237,6 +237,7 @@ the jars built in the [Build the Release](#build-the-release) step can be reprod
 # Complete the Release
 - move the release files from https://dist.apache.org/repos/dist/dev/pekko/1.0.0-RC1 to https://dist.apache.org/repos/dist/release/pekko/1.0.0
     - ideally use `svn mv`
+    - dist.apache.org is a huge repo so you probably want a sparse checkout - see https://svnbook.red-bean.com/en/1.8/svn.advanced.sparsedirs.html
 - remove the RC files from https://dist.apache.org/repos/dist/dev/pekko/1.0.0-RC1
 - once this is committed to svn, you should receive an automated email from `no-reply@reporter.apache.org` with a link to `https://reporter.apache.org/addrelease.html?pekko` or something like that
     - follow that link and record the release and the date - prefix the release, eg 'Pekko 1.0.0'
