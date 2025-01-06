@@ -20,6 +20,10 @@ The release be only finalized after passing the vote. This involves moving the r
 the Paradox markdown (i.e. https://github.com/apache/pekko/blob/main/docs/src/main/paradox/release-notes/index.md
 in the case of Pekko core) has the most update to date release notes for the release in question before the building has begun
     - Do note that the process of building release notes for the websites is a separate step that is done later
+- Releasing off a branch other than main branch?
+    - We don't tend to backport changes like year changes in NOTICE files and dependency version updates
+    - so if you are releasing from a branch like 1.0.x, 1.1.x, etc., you should check if we need to update the year in the NOTICE files (check also the 'legal' directory)
+    - see if there are patch level dependency updates that can be added - maybe only if they fix CVEs and only if they don't require much uptake other than changing changing the jar version
 
 # Build Prerequisites
 
