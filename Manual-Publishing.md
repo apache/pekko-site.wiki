@@ -1,15 +1,15 @@
 The https://pekko.apache.org web site is mainly based on `.htaccess` redirects to https://nightlies.apache.org/pekko/docs/.
 The files on the nightlies site are rsynced using nightly publish jobs in the various Pekko GitHub repos (GitHub Actions).
 
-This `incubator-pekko-site` repo has content to act as the home page for these application docs.
+This `pekko-site` repo has content to act as the home page for these application docs.
 
 Publishing the Apache Pekko web site requires:
 
-* Clone https://github.com/apache/incubator-pekko-site into a local directory.
+* Clone https://github.com/apache/pekko-site into a local directory.
 * Check out the main branch.
 
-## incubator-pekko-site
-Open command window and change to `incubator-pekko-site` directory.
+## pekko-site
+Open command window and change to `pekko-site` directory.
 
 If you have made big changes and want to clean out the old copy of the published files.
 ```
