@@ -1,1 +1,1 @@
-Welcome to the incubator-pekko-site wiki!
+Welcome to the pekko-site wiki!
