@@ -1,4 +1,4 @@
-This just highlights the diffs from https://github.com/apache/incubator-pekko-site/wiki/Pekko-Release-Process
+This just highlights the diffs from https://github.com/apache/pekko-site/wiki/Pekko-Release-Process
 
 The git repo that this doc refers to is https://github.com/apache/pekko-http
 
