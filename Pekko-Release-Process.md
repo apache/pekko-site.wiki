@@ -39,6 +39,7 @@ in the case of Pekko core) has the most update to date release notes for the rel
 - Use a gpg key that has your 'apache.org' email address associated with it.
 - There is a good write up about how GPG is set up for doing releases at https://github.com/sbt/sbt-ci-release#gpg
 - Export your public key and add it to https://github.com/apache/pekko/blob/main/KEYS as documented in that file
+- Also ensure the KEYS file in svn is up to date. https://dist.apache.org/repos/dist/release/pekko/KEYS
 - Upload it to https://keys.openpgp.org/
 
 ## sbt setup
@@ -67,14 +68,12 @@ password=<APACHE PASSWORD>
 - add the files to svn - https://dist.apache.org/repos/dist/dev/pekko (create a dir named after the RC version, eg `1.0.0-RC1`).
     - svn co https://dist.apache.org/repos/dist/dev/pekko/ pekko-dist
     - cd pekko-dist
-    - cp /path/to/KEYS .
     - mkdir 1.0.0-RC1
     - cd 1.0.0-RC1
     - cp /path/to/apache-pekko-1.0.0-src-20230527.tgz .
     - cp /path/to/apache-pekko-1.0.0-src-20230527.tgz.asc .
     - cp /path/to/apache-pekko-1.0.0-src-20230527.tgz.sha512 .
     - cd ..
-    - svn add KEYS 1.0.0-RC1
     - svn commit -m "Pekko 1.0.0-RC1"
 
 # Deploy the jars to Apache Maven Repository (staging)
