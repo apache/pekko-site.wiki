@@ -40,7 +40,7 @@ in the case of Pekko core) has the most update to date release notes for the rel
 - There is a good write up about how GPG is set up for doing releases at https://github.com/sbt/sbt-ci-release#gpg
 - Export your public key and add it to https://github.com/apache/pekko/blob/main/KEYS as documented in that file
 - Also ensure the KEYS file in svn is up to date. https://dist.apache.org/repos/dist/release/pekko/KEYS
-- Upload it to https://keys.openpgp.org/
+- Upload public part of key to https://keys.openpgp.org/
 
 ## sbt setup
 
