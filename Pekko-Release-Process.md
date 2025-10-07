@@ -65,7 +65,7 @@ password=<APACHE PASSWORD>
     - these files need to be released without modification after the vote passes
 - The generated files will appear in `target/dist` directory
 - If you used `sourceDistGenerate` above, use `gpg -ab` to generate `.asc` signatures. You may need to use the `--default-key <SECRET_KEY_ID>` option.
-- add the files to svn - https://dist.apache.org/repos/dist/dev/pekko (create a dir named after the RC version, eg `1.0.0-RC1`).
+- Add the files to svn - https://dist.apache.org/repos/dist/dev/pekko (create a dir named after the RC version, eg `1.0.0-RC1`).
     - svn co https://dist.apache.org/repos/dist/dev/pekko/ pekko-dist
     - cd pekko-dist
     - mkdir 1.0.0-RC1
@@ -75,6 +75,7 @@ password=<APACHE PASSWORD>
     - cp /path/to/apache-pekko-1.0.0-src-20230527.tgz.sha512 .
     - cd ..
     - svn commit -m "Pekko 1.0.0-RC1"
+- If you leave the steps above to CI, still build the archive locally and compare the result.
 
 # Deploy the jars to Apache Maven Repository (staging)
 - we are not yet releasing, we are just staging the jars for later release
