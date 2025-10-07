@@ -191,6 +191,7 @@ XXXXXXX (Apache Pekko PMC member)
 # Pekko Vote Rules
 - anyone can vote
 - we need a minimum of 3 approvals from Pekko PMC members
+- if there were artifacts staged from CI, the review must include [independently reproducing these artifacts](https://github.com/apache/pekko-site/wiki/Pekko-Release-Process#verifying-the-binary-build).
 - if we have more approvals than disapprovals, the vote passes (as long we have more approvals than disapprovals among all voters), eg 3 +1s and 2 -1s is a vote for release
 - the vote can be cancelled by the Release Manager if there is a serious flaw found in the release candidate
 
@@ -206,7 +207,8 @@ XXXXXXX (Apache Pekko PMC member)
      - leave the 1.0.0-RC1 jars in staging for comparison
      - the steps are the same as when we deployed the RC (see above)
      - again, do not complete the Maven release yet
-- email the Pekko dev thread to say that release jars are staged and invite users to double check that they match the RC jars
+- email the Pekko dev thread to say that release jars are staged and invite users to [double check that they match the RC jars](https://github.com/apache/pekko-site/wiki/Pekko-Release-Process#verifying-the-binary-build).
+
 - Leave the 1.0.0 jars up at least 24 hours so that the community can verify that they match the latest successfully voted RC jars
      - we require at least 1 PMC member to validate the release jars match the RC jars
 
