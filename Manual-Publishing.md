@@ -17,7 +17,7 @@ rm -rf content
 mkdir content
 ```
 
-To publish latest docs:
+To publish latest docs, use Java 17 or a recent Java release (Java 8 no longer works):
 ```
 sbt clean paradox
 cp -r target/paradox/site/main/. content/
