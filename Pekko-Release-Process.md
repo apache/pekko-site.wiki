@@ -185,8 +185,7 @@ Thanks,
 XXXXXXX (Apache Pekko PMC member)
 
 ```
-- include the release notes (draft at https://cwiki.apache.org/confluence/display/PEKKO/Pekko+Core+Release+Notes)
-    - include the contents as opposed to linking to the URL
+- include the release notes
 - details about the Maven staged jars and how to construct a resolver for sbt (maybe also mvn)
 - basic details about the voting process and the date/time of when the vote ends
 
