@@ -29,8 +29,7 @@ in the case of Pekko core) has the most update to date release notes for the rel
 
 - There might be a Docker image created but please don't remove the instructions not related to Docker
     - it is useful for people to understand how to do the build even if it is partially encapsulated in a Docker image
-- Install Java JDKs 8 and 11 (both needed). Use JDK 11 as the default when building.
-    - If the build fails because Java 8 can't be found, set JAVA_8_HOME environment variable
+- Install the Java SDK (which versions are acceptable may depend on which module you're releasing)
 - Install [sbt](https://www.scala-sbt.org/)
 - Install [GraphViz](https://graphviz.gitlab.io/download/) - version 2.26 or newer required
 
