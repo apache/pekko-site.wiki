@@ -16,10 +16,7 @@ The release be only finalized after passing the vote. This involves moving the r
 
 # Checklist
 
-- Since Pekko modules stores the release notes within the code of the module itself, make sure that that
-the Paradox markdown (i.e. https://github.com/apache/pekko/blob/main/docs/src/main/paradox/release-notes/index.md
-in the case of Pekko core) has the most update to date release notes for the release in question before the building has begun
-    - Do note that the process of building release notes for the websites is a separate step that is done later
+- You can start the release notes PR early, but we no longer require it to be merged before tagging the release.
 - Releasing off a branch other than main branch?
     - We don't tend to backport changes like year changes in NOTICE files and dependency version updates
     - so if you are releasing from a branch like 1.0.x, 1.1.x, etc., you should check if we need to update the year in the NOTICE files (check also the 'legal' directory)
