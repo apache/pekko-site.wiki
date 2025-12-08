@@ -237,6 +237,7 @@ the jars built in the [Build the Release](#build-the-release) step can be reprod
     
 
 # Complete the Release
+- use https://repository.apache.org/ UI to release the staged 1.0.0 jars
 - move the release files from https://dist.apache.org/repos/dist/dev/pekko/1.0.0-RC1 to https://dist.apache.org/repos/dist/release/pekko/1.0.0
     - ideally use `svn mv dev/pekko/1.0.0-RC1 release/pekko/1.0.0`, notably dropping the 'RC'
     - dist.apache.org is a huge repo so you probably want a sparse checkout - see https://svnbook.red-bean.com/en/1.8/svn.advanced.sparsedirs.html
@@ -244,8 +245,6 @@ the jars built in the [Build the Release](#build-the-release) step can be reprod
 - once this is committed to svn, you should receive an automated email from `no-reply@reporter.apache.org` with a link to `https://reporter.apache.org/addrelease.html?pekko` or something like that
     - follow that link and record the release and the date - prefix the release, eg 'Pekko 1.0.0'
     - we will have a 'Pekko HTTP 1.0.0' in due course so we need to differentiate them
-- use https://repository.apache.org/ UI to release the staged 1.0.0 jars
-    - drop the 1.0.0-RC1 jars
 - update the [download](https://pekko.apache.org/download.html) page in https://github.com/apache/pekko-site and [publish](https://github.com/apache/pekko-site/wiki/Manual-Publishing) the updated pages
     - we need to match the contents of other Apache project download pages
     - https://poi.apache.org/download.html (one example)
