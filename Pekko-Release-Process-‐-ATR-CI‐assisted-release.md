@@ -21,7 +21,7 @@ The release be only finalized after passing the vote. This involves moving the r
 # Stage Release Candidate artifacts
 
 - Use `git status` to ensure you are using the 'main' branch
-- Git tag - eg `git tag v1.0.0-RC1`, `git push --tag v1.0.0-RC1`
+- Git tag - eg `git tag v1.0.0-RC1`, `git push origin tag v1.0.0-RC1`
 - Run the "Stage the source tarball to svn" and "Stage the binary jars to nexus" parts of the [Stage Release Candidate](https://github.com/apache/pekko/actions/workflows/stage-release-candidate.yml) action for this tag
 
 # Organise Pekko review and vote
