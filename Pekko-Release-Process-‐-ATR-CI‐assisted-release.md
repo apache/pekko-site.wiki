@@ -22,11 +22,11 @@ The release be only finalized after passing the vote. This involves moving the r
 
 - Use `git status` to ensure you are using the 'main' branch
 - Git tag - eg `git tag v1.0.0-RC1`, `git push origin tag v1.0.0-RC1`
-- Run the "Stage the source tarball to svn" and "Stage the binary jars to nexus" parts of the [Stage Release Candidate](https://github.com/apache/pekko/actions/workflows/stage-release-candidate.yml) action for this tag
+- Run the "Stage the source tarball to ATR" and "Stage the binary jars to nexus" parts of the [Stage Release Candidate](https://github.com/apache/pekko/actions/workflows/stage-release-candidate.yml) action for this tag
 
 # Organise Pekko review and vote
 
-- Once the artifacts have been correctly uploaded to svn and Nexus, run the "Generate vote email template" part and view its output
+- Once the artifacts have been correctly uploaded to ATR and Nexus, run the "Generate vote email template" part and view its output
 - Copy the vote email template from the GitHub Action output and use it to start the vote via https://release-test.apache.org/
 
 # Pekko
@@ -46,10 +46,8 @@ The release be only finalized after passing the vote. This involves moving the r
 - add git tag 'v1.0.0' to the same commit as the accepted RC and push it
 - 'Release' the jars from Apache Maven Repository (staging)
 - use https://repository.apache.org/ UI to release the staged 1.0.0 jars
-- move the release files from https://dist.apache.org/repos/dist/dev/pekko/1.0.0-RC1 to https://dist.apache.org/repos/dist/release/pekko/1.0.0
-    - ideally use `svn mv dev/pekko/1.0.0-RC1 release/pekko/1.0.0`, notably dropping the 'RC'
+- move the release files from ATR to https://dist.apache.org/repos/dist/release/pekko/1.0.0, notably dropping the 'RC'
     - dist.apache.org is a huge repo so you probably want a sparse checkout - see https://svnbook.red-bean.com/en/1.8/svn.advanced.sparsedirs.html
-- make sure the RC files are gone from https://dist.apache.org/repos/dist/dev/pekko
 - once this is committed to svn, you should receive an automated email from `no-reply@reporter.apache.org` with a link to `https://reporter.apache.org/addrelease.html?pekko` or something like that
     - follow that link and record the release and the date - prefix the release, eg 'Pekko 1.0.0'
     - we will have a 'Pekko HTTP 1.0.0' in due course so we need to differentiate them
